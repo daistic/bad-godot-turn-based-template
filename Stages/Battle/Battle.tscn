@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://br4o32xa2jdkk"]
+
+[ext_resource type="Script" uid="uid://ehk8v3pi6dxx" path="res://Stages/Battle/Battle.gd" id="1_83ndo"]
+[ext_resource type="PackedScene" uid="uid://t4a23no7q7m5" path="res://Entities/Player/Player.tscn" id="2_1tc4x"]
+[ext_resource type="PackedScene" uid="uid://cnrqk8mi62fin" path="res://Entities/Enemy/Enemy.tscn" id="3_bimg8"]
+
+[node name="Battle" type="Node2D" unique_id=1305757918]
+script = ExtResource("1_83ndo")
+
+[node name="Player" parent="." unique_id=1028172301 instance=ExtResource("2_1tc4x")]
+
+[node name="Enemy" parent="." unique_id=1910155187 instance=ExtResource("3_bimg8")]

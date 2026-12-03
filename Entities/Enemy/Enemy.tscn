@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cnrqk8mi62fin"]
+
+[ext_resource type="Script" uid="uid://d1go6g1katb0e" path="res://Entities/Enemy/Enemy.gd" id="1_m2t2i"]
+[ext_resource type="Resource" uid="uid://baa36hd3fd7xl" path="res://Entities/Enemy/EnemyStats.tres" id="2_t7hpb"]
+
+[node name="Enemy" type="Node2D" unique_id=1910155187]
+script = ExtResource("1_m2t2i")
+stats = ExtResource("2_t7hpb")

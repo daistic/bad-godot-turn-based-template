@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://t4a23no7q7m5"]
+
+[ext_resource type="Script" uid="uid://8sw7im8pbjog" path="res://Entities/Player/Player.gd" id="1_e5kic"]
+[ext_resource type="Resource" uid="uid://5wwhy5hp27sq" path="res://Entities/Player/PlayerStats.tres" id="2_ww0jn"]
+
+[node name="Player" type="Node2D" unique_id=1028172301]
+script = ExtResource("1_e5kic")
+stats = ExtResource("2_ww0jn")
