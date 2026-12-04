@@ -11,9 +11,11 @@ func _enter_tree() -> void:
 
 func _on_player_ready(_player: Player) -> void:
 	current_player = _player
+	_initialize_battle()
 
 func _on_enemy_ready(_enemy: Enemy) -> void:
 	current_enemy = _enemy
+	_initialize_battle()
 
 func _initialize_battle() -> void:
 	if (current_player != null) and (current_enemy != null):
