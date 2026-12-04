@@ -2,7 +2,22 @@
 
 [ext_resource type="Script" uid="uid://8sw7im8pbjog" path="res://Entities/Player/Player.gd" id="1_e5kic"]
 [ext_resource type="Resource" uid="uid://5wwhy5hp27sq" path="res://Entities/Player/PlayerStats.tres" id="2_ww0jn"]
+[ext_resource type="Texture2D" uid="uid://b050wmihvv1q0" path="res://Assets/Temp.png" id="3_vweq0"]
+[ext_resource type="Texture2D" uid="uid://jo1cwf6kwrxa" path="res://Assets/white_texture.png" id="4_1des2"]
 
 [node name="Player" type="Node2D" unique_id=1028172301]
 script = ExtResource("1_e5kic")
 stats = ExtResource("2_ww0jn")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1886116695]
+scale = Vector2(0.415, 0.415)
+texture = ExtResource("3_vweq0")
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=341764708]
+offset_left = -30.0
+offset_top = -197.0
+offset_right = 10.0
+offset_bottom = -157.0
+value = 35.0
+nine_patch_stretch = true
+texture_progress = ExtResource("4_1des2")

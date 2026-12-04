@@ -3,10 +3,97 @@
 [ext_resource type="Script" uid="uid://ehk8v3pi6dxx" path="res://Stages/Battle/Battle.gd" id="1_83ndo"]
 [ext_resource type="PackedScene" uid="uid://t4a23no7q7m5" path="res://Entities/Player/Player.tscn" id="2_1tc4x"]
 [ext_resource type="PackedScene" uid="uid://cnrqk8mi62fin" path="res://Entities/Enemy/Enemy.tscn" id="3_bimg8"]
+[ext_resource type="FontFile" uid="uid://bw1aosf3nkbme" path="res://Assets/Fonts/batmfa__.ttf" id="4_bimg8"]
+[ext_resource type="Texture2D" uid="uid://jo1cwf6kwrxa" path="res://Assets/white_texture.png" id="5_oc0r4"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_v5g2k"]
+font = ExtResource("4_bimg8")
+font_size = 24
 
 [node name="Battle" type="Node2D" unique_id=1305757918]
 script = ExtResource("1_83ndo")
 
 [node name="Player" parent="." unique_id=1028172301 instance=ExtResource("2_1tc4x")]
+visible = false
+position = Vector2(195, 367)
 
 [node name="Enemy" parent="." unique_id=1910155187 instance=ExtResource("3_bimg8")]
+visible = false
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1750578369]
+
+[node name="BattleUI" type="Control" parent="CanvasLayer" unique_id=983203250]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="BattlePointsLabel" type="Label" parent="CanvasLayer/BattleUI" unique_id=1909836168]
+layout_mode = 1
+offset_left = 20.0
+offset_top = 15.0
+offset_right = 301.0
+offset_bottom = 60.0
+text = "BP 100"
+label_settings = SubResource("LabelSettings_v5g2k")
+vertical_alignment = 1
+
+[node name="ProgressLabel" type="Label" parent="CanvasLayer/BattleUI" unique_id=2104841676]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -84.75
+offset_top = 15.0
+offset_right = 84.75
+offset_bottom = 60.0
+grow_horizontal = 2
+text = "0/5"
+label_settings = SubResource("LabelSettings_v5g2k")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SwordButton" type="TextureButton" parent="CanvasLayer/BattleUI" unique_id=1910674496]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -57.88501
+offset_right = 60.0
+offset_bottom = -17.88501
+grow_vertical = 0
+texture_normal = ExtResource("5_oc0r4")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="ShieldButton" type="TextureButton" parent="CanvasLayer/BattleUI" unique_id=925705937]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 121.0
+offset_top = -58.0
+offset_right = 161.0
+offset_bottom = -18.0
+grow_vertical = 0
+texture_normal = ExtResource("5_oc0r4")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="EmergencyShopButton" type="TextureButton" parent="CanvasLayer/BattleUI" unique_id=623589208]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 279.0
+offset_top = -58.0
+offset_right = 319.0
+offset_bottom = -18.0
+grow_vertical = 0
+texture_normal = ExtResource("5_oc0r4")
+ignore_texture_size = true
+stretch_mode = 5
