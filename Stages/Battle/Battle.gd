@@ -63,3 +63,11 @@ func _on_player_move(
 			)
 		
 		print (true_damage, " ", current_enemy.stats.health)
+	
+	if equipment is ShieldStats:
+		player_defence_modifier = equipment.defence
+		
+		if is_strong_action:
+			player_defence_modifier *= equipment.strong_action_modifier
+		
+		print (player_defence_modifier)
