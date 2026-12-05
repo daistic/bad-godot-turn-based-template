@@ -4,10 +4,14 @@ extends Node2D
 
 @onready var health_bar: TextureProgressBar = $HealthBar
 @onready var number_label: Label = $HealthBar/NumberLabel
+@onready var next_move_icon: TextureRect = $VBoxContainer/NextMoveIcon
 
 @export var stats: CharacterStats
 @export var shield: float = 0.5
 @export_range(0.0, 1.0, 0.01) var sleep_probability: float
+@export var attack_icon: CompressedTexture2D
+@export var shield_icon: CompressedTexture2D
+@export var sleep_icon: CompressedTexture2D
 
 enum Moves {ATTACK, DEFEND, SLEEP}
 
@@ -29,6 +33,16 @@ func prepare_next_move():
 			next_move = Moves.ATTACK
 		else:
 			next_move = Moves.DEFEND
+	
+	change_next_move_icon()
+
+func change_next_move_icon() -> void:
+	if next_move == Moves.ATTACK:
+		next_move_icon.texture = attack_icon
+	elif next_move == Moves.DEFEND:
+		next_move_icon.texture = shield_icon
+	elif next_move == Moves.SLEEP:
+		next_move_icon.texture = sleep_icon
 
 func setup_health_bar() -> void:
 	health_bar.min_value = 0.0

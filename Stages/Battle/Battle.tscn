@@ -123,3 +123,5 @@ mouse_filter = 1
 
 [node name="ShopMenu" parent="CanvasLayer/ShopUI" unique_id=1723706144 instance=ExtResource("11_epmsi")]
 layout_mode = 1
+offset_left = -273.0
+offset_right = 553.0

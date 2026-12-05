@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://dj6p6ixuqgo8i" path="res://Assets/Butoon.png" id="6_ps2a2"]
 [ext_resource type="Texture2D" uid="uid://kqae7w71hhoy" path="res://Entities/ShopMenu/Icons/Stat Up.png" id="7_1rs2b"]
 [ext_resource type="Texture2D" uid="uid://beja7y7h81nm" path="res://Entities/ShopMenu/Icons/Heal.png" id="8_ps2a2"]
+[ext_resource type="Script" uid="uid://cy6b3mextyjhp" path="res://Common/GameButton.gd" id="9_ps2a2"]
 
 [sub_resource type="Shader" id="Shader_rkuh8"]
 code = "shader_type canvas_item;
@@ -99,13 +100,15 @@ font_color = Color(0, 0, 0, 1)
 
 [node name="ShopMenu" type="TextureRect" unique_id=1723706144]
 material = SubResource("ShaderMaterial_bnage")
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 298.0
-offset_top = 115.0
-offset_right = -28.0
-offset_bottom = -103.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -413.0
+offset_top = -215.0
+offset_right = 413.0
+offset_bottom = 215.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("1_a3i5o")
@@ -479,6 +482,50 @@ offset_bottom = 33.0
 grow_horizontal = 2
 grow_vertical = 0
 text = "100 BP"
+label_settings = SubResource("LabelSettings_v5g2k")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NextBattle" type="TextureButton" parent="." unique_id=548569910]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+texture_normal = ExtResource("4_nop6c")
+ignore_texture_size = true
+script = ExtResource("9_ps2a2")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="NextBattle" unique_id=478635273]
+custom_minimum_size = Vector2(227, 227)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.25, 0.25)
+pivot_offset = Vector2(113.5, 113.5)
+texture = ExtResource("6_ps2a2")
+region_rect = Rect2(69, 69, 331, 331)
+patch_margin_left = 115
+patch_margin_top = 115
+patch_margin_right = 112
+patch_margin_bottom = 112
+
+[node name="Label" type="Label" parent="NextBattle" unique_id=287722834]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "->"
 label_settings = SubResource("LabelSettings_v5g2k")
 horizontal_alignment = 1
 vertical_alignment = 1
