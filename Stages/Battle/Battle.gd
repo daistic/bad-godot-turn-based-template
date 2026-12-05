@@ -2,12 +2,15 @@ class_name Battle
 
 extends Node2D
 
+@onready var battle_points_label: Label = $CanvasLayer/BattleUI/BattlePointsLabel
 @onready var sword_button: ActionButton = $CanvasLayer/BattleUI/SwordButton
 @onready var shield_button: ActionButton = $CanvasLayer/BattleUI/ShieldButton
 
 @export var starting_player_stats: CharacterStats 
 @export var starting_sword: SwordStats
 @export var starting_shield: ShieldStats
+
+var battle_points: int = 0
 
 var current_player: Player
 var current_enemy: Enemy
@@ -39,6 +42,9 @@ func _initialize_battle() -> void:
 func start_battle() -> void:
 	print(current_player.name, current_enemy.name)
 	
+	battle_points = 0
+	update_battle_points_label()
+	
 	current_player.stats = starting_player_stats.duplicate()
 	sword_button.change_equipment(starting_sword)
 	shield_button.change_equipment(starting_shield)
@@ -63,7 +69,7 @@ func _on_player_move(
 			true_damage - (current_enemy.stats.defence + enemy_defence_modifier)
 			)
 		
-		print (true_damage, " ", current_enemy.stats.health)
+		print(true_damage, " ", current_enemy.stats.health)
 	
 	if equipment is ShieldStats:
 		player_defence_modifier = equipment.defence
@@ -71,11 +77,35 @@ func _on_player_move(
 		if is_strong_action:
 			player_defence_modifier *= equipment.strong_action_modifier
 		
-		print (player_defence_modifier)
 	
 	if current_enemy.next_move == Enemy.Moves.ATTACK:
-		current_player.stats.health -= (
-			current_enemy.stats.attack - (current_player.stats.defence + player_defence_modifier)
+		var rng = RandomNumberGenerator.new()
+		var enemy_attack = rng.randf_range(
+			current_enemy.stats.attack - 1.5, current_enemy.stats.attack
 		)
+		
+		var enemy_damage = enemy_attack - (
+			current_player.stats.defence + player_defence_modifier
+		)
+		
+		current_player.stats.health -= enemy_damage
+		battle_points += enemy_attack * 100
+		update_battle_points_label()
+		
+		print(enemy_damage, " ", current_player.stats.health)
+	
+	check_battle_state()
 	
 	SignalHub.emit_player_turn_finished()
+
+func check_battle_state() -> void:
+	if current_enemy.stats.health <= 0:
+		pass
+	else:
+		current_enemy.prepare_next_move()
+	
+	if current_player.stats.health <= 0:
+		pass
+
+func update_battle_points_label() -> void:
+	battle_points_label.text = "BP " + str(battle_points)

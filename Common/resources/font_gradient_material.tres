@@ -1,0 +1,28 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://c3bu2v5kdbf8e"]
+
+[sub_resource type="Shader" id="Shader_0jash"]
+code = "shader_type canvas_item;
+
+uniform vec4 top_color : source_color = vec4(1.0, 0.8, 0.2, 1.0);
+uniform vec4 bottom_color : source_color = vec4(1.0, 0.2, 0.1, 1.0);
+uniform bool vertical = true;
+uniform vec2 label_size = vec2(200.0, 50.0);
+
+varying vec2 local_uv;
+
+void vertex() {
+	local_uv = VERTEX / label_size;
+}
+
+void fragment() {
+	float t = clamp(vertical ? local_uv.y : local_uv.x, 0.0, 1.0);
+	vec4 grad = mix(top_color, bottom_color, t);
+	COLOR = vec4(grad.rgb, COLOR.a * grad.a);
+}"
+
+[resource]
+shader = SubResource("Shader_0jash")
+shader_parameter/top_color = Color(0.08627451, 0.54509807, 1, 1)
+shader_parameter/bottom_color = Color(0.22745098, 0.6156863, 0.7490196, 1)
+shader_parameter/vertical = true
+shader_parameter/label_size = Vector2(281, 45)

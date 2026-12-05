@@ -8,11 +8,13 @@
 [ext_resource type="Resource" uid="uid://mrhe2w7n4pf" path="res://Entities/Shields/Shield_1.tres" id="4_4ltgt"]
 [ext_resource type="FontFile" uid="uid://bw1aosf3nkbme" path="res://Assets/Fonts/batmfa__.ttf" id="4_bimg8"]
 [ext_resource type="Texture2D" uid="uid://jo1cwf6kwrxa" path="res://Assets/white_texture.png" id="5_oc0r4"]
-[ext_resource type="PackedScene" uid="uid://lu4lmbvdahyw" path="res://Entities/ActionButton/SwordButton.tscn" id="8_0jash"]
+[ext_resource type="Material" uid="uid://c3bu2v5kdbf8e" path="res://Common/resources/font_gradient_material.tres" id="7_4ltgt"]
+[ext_resource type="PackedScene" uid="uid://lu4lmbvdahyw" path="res://Entities/ActionButton/ActionButton.tscn" id="8_0jash"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_v5g2k"]
 font = ExtResource("4_bimg8")
-font_size = 24
+font_size = 32
+font_color = Color(0.22745098, 0.6156863, 0.7490196, 1)
 
 [node name="Battle" type="Node2D" unique_id=1305757918]
 script = ExtResource("1_83ndo")
@@ -26,7 +28,7 @@ position = Vector2(195, 367)
 
 [node name="Enemy" parent="." unique_id=1910155187 instance=ExtResource("3_bimg8")]
 visible = false
-sleep_probability = 0.26
+sleep_probability = 0.25
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1750578369]
 
@@ -40,6 +42,7 @@ grow_vertical = 2
 mouse_filter = 1
 
 [node name="BattlePointsLabel" type="Label" parent="CanvasLayer/BattleUI" unique_id=1909836168]
+material = ExtResource("7_4ltgt")
 layout_mode = 1
 offset_left = 20.0
 offset_top = 15.0
@@ -50,6 +53,7 @@ label_settings = SubResource("LabelSettings_v5g2k")
 vertical_alignment = 1
 
 [node name="ProgressLabel" type="Label" parent="CanvasLayer/BattleUI" unique_id=2104841676]
+material = ExtResource("7_4ltgt")
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
