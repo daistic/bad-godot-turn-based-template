@@ -69,6 +69,7 @@ func _on_player_move(
 			true_damage - (current_enemy.stats.defence + enemy_defence_modifier)
 			)
 		
+		current_enemy.update_health_bar()
 		print(true_damage, " ", current_enemy.stats.health)
 	
 	if equipment is ShieldStats:
@@ -89,6 +90,8 @@ func _on_player_move(
 		)
 		
 		current_player.stats.health -= enemy_damage
+		current_player.update_health_bar()
+		
 		battle_points += enemy_attack * 100
 		update_battle_points_label()
 		

@@ -3,7 +3,18 @@
 [ext_resource type="Script" uid="uid://8sw7im8pbjog" path="res://Entities/Player/Player.gd" id="1_e5kic"]
 [ext_resource type="Resource" uid="uid://5wwhy5hp27sq" path="res://Entities/Player/PlayerStats.tres" id="2_ww0jn"]
 [ext_resource type="Texture2D" uid="uid://b050wmihvv1q0" path="res://Assets/Temp.png" id="3_vweq0"]
-[ext_resource type="Texture2D" uid="uid://jo1cwf6kwrxa" path="res://Assets/white_texture.png" id="4_1des2"]
+[ext_resource type="Texture2D" uid="uid://qiguw5vc067m" path="res://Entities/ActionButton/action_gradient_texture.tres" id="4_1des2"]
+[ext_resource type="FontFile" uid="uid://bw1aosf3nkbme" path="res://Assets/Fonts/batmfa__.ttf" id="5_an6q6"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_v5g2k"]
+font = ExtResource("5_an6q6")
+font_size = 24
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_an6q6"]
+font = ExtResource("5_an6q6")
+font_size = 24
+font_color = Color(1, 0.8392157, 0, 1)
 
 [node name="Player" type="Node2D" unique_id=1028172301]
 script = ExtResource("1_e5kic")
@@ -13,11 +24,40 @@ stats = ExtResource("2_ww0jn")
 scale = Vector2(0.415, 0.415)
 texture = ExtResource("3_vweq0")
 
-[node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=341764708]
-offset_left = -30.0
-offset_top = -197.0
-offset_right = 10.0
-offset_bottom = -157.0
-value = 35.0
+[node name="HealthBar" type="TextureProgressBar" parent="." unique_id=341764708]
+offset_left = -68.0
+offset_top = -192.0
+offset_right = 69.0
+offset_bottom = -152.0
+max_value = 10.0
+step = 0.01
+value = 5.85
 nine_patch_stretch = true
 texture_progress = ExtResource("4_1des2")
+
+[node name="NumberLabel" type="Label" parent="HealthBar" unique_id=1017844786]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "10/10"
+label_settings = SubResource("LabelSettings_v5g2k")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="HealthBar" unique_id=51013468]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -44.0
+offset_top = -10.0
+offset_right = -11.0
+offset_bottom = 10.0
+grow_vertical = 2
+text = "HP"
+label_settings = SubResource("LabelSettings_an6q6")
+horizontal_alignment = 1
+vertical_alignment = 1
