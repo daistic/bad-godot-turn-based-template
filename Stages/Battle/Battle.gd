@@ -3,7 +3,7 @@ class_name Battle
 extends Node2D
 
 @onready var sword_button: ActionButton = $CanvasLayer/BattleUI/SwordButton
-#@onready var shield_button: ActionButton = $CanvasLayer/BattleUI/ShieldButton
+@onready var shield_button: ActionButton = $CanvasLayer/BattleUI/ShieldButton
 
 @export var starting_player_stats: CharacterStats 
 @export var starting_sword: SwordStats
@@ -20,10 +20,6 @@ func _enter_tree() -> void:
 	SignalHub.player_move.connect(_on_player_move)
 	
 	SignalHub.enemy_ready.connect(_on_enemy_ready)
-
-#func _ready() -> void:
-	#sword_button.pressed.connect(_on_sword_button_clicked)
-	#shield_button.pressed.connect(_on_shield_button_clicked)
 
 func _on_player_ready(_player: Player) -> void:
 	current_player = _player
@@ -45,12 +41,17 @@ func start_battle() -> void:
 	
 	current_player.stats = starting_player_stats.duplicate()
 	sword_button.change_equipment(starting_sword)
+	shield_button.change_equipment(starting_shield)
 	
 	current_enemy.stats = current_enemy.stats.duplicate()
+	current_enemy.prepare_next_move()
 
 func _on_player_move(
 	is_strong_action: bool, equipment: EquipmentStats
 	) -> void:
+	
+	if current_enemy.next_move == Enemy.Moves.DEFEND:
+		enemy_defence_modifier = current_enemy.shield
 	
 	if equipment is SwordStats:
 		var true_damage = equipment.attack
@@ -71,3 +72,10 @@ func _on_player_move(
 			player_defence_modifier *= equipment.strong_action_modifier
 		
 		print (player_defence_modifier)
+	
+	if current_enemy.next_move == Enemy.Moves.ATTACK:
+		current_player.stats.health -= (
+			current_enemy.stats.attack - (current_player.stats.defence + player_defence_modifier)
+		)
+	
+	SignalHub.emit_player_turn_finished()

@@ -26,6 +26,7 @@ position = Vector2(195, 367)
 
 [node name="Enemy" parent="." unique_id=1910155187 instance=ExtResource("3_bimg8")]
 visible = false
+sleep_probability = 0.26
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1750578369]
 
@@ -65,25 +66,17 @@ vertical_alignment = 1
 
 [node name="SwordButton" parent="CanvasLayer/BattleUI" unique_id=628201200 instance=ExtResource("8_0jash")]
 layout_mode = 1
-offset_left = 0.0
-offset_top = -69.0
-offset_right = 353.0
-offset_bottom = 0.0
+offset_left = -2.0
+offset_top = -122.0
+offset_right = 351.0
+offset_bottom = -53.0
 
-[node name="ShieldButton" type="TextureButton" parent="CanvasLayer/BattleUI" unique_id=925705937]
-visible = false
+[node name="ShieldButton" parent="CanvasLayer/BattleUI" unique_id=1021641555 instance=ExtResource("8_0jash")]
 layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 121.0
-offset_top = -58.0
-offset_right = 161.0
-offset_bottom = -18.0
-grow_vertical = 0
-texture_normal = ExtResource("5_oc0r4")
-ignore_texture_size = true
-stretch_mode = 5
+offset_left = 408.0
+offset_top = -117.0
+offset_right = 761.0
+offset_bottom = -48.0
 
 [node name="EmergencyShopButton" type="TextureButton" parent="CanvasLayer/BattleUI" unique_id=623589208]
 visible = false
