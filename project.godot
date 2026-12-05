@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="Project Lose"
+run/main_scene="uid://dn50uohj4nkhp"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 

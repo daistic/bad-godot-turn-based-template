@@ -1,6 +1,14 @@
 [gd_scene format=3 uid="uid://dn50uohj4nkhp"]
 
 [ext_resource type="Script" uid="uid://dxc1puns2cbir" path="res://Stages/MainMenu/MainMenu.gd" id="1_ykd5b"]
+[ext_resource type="Script" uid="uid://cy6b3mextyjhp" path="res://Common/GameButton.gd" id="2_2his4"]
+[ext_resource type="Texture2D" uid="uid://ce4s1unt3x6l5" path="res://Assets/Transparent_texture.png" id="2_gltvg"]
+[ext_resource type="FontFile" uid="uid://bw1aosf3nkbme" path="res://Assets/Fonts/batmfa__.ttf" id="2_u6y8e"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_v5g2k"]
+font = ExtResource("2_u6y8e")
+font_size = 32
+font_color = Color(0.22745098, 0.6156863, 0.7490196, 1)
 
 [node name="MainMenu" type="Control" unique_id=2050649030]
 layout_mode = 3
@@ -9,4 +17,62 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 1
 script = ExtResource("1_ykd5b")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=2046879608]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -18.0
+offset_top = -56.0
+offset_right = 22.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 15
+
+[node name="PlayButton" type="TextureButton" parent="VBoxContainer" unique_id=769250090]
+custom_minimum_size = Vector2(100, 25)
+layout_mode = 2
+texture_normal = ExtResource("2_gltvg")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("2_2his4")
+
+[node name="Label" type="Label" parent="VBoxContainer/PlayButton" unique_id=1801987047]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "play"
+label_settings = SubResource("LabelSettings_v5g2k")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HintButton" type="TextureButton" parent="VBoxContainer" unique_id=1163135192]
+custom_minimum_size = Vector2(100, 25)
+layout_mode = 2
+texture_normal = ExtResource("2_gltvg")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("2_2his4")
+
+[node name="Label" type="Label" parent="VBoxContainer/HintButton" unique_id=523320451]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "hint"
+label_settings = SubResource("LabelSettings_v5g2k")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="VBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]

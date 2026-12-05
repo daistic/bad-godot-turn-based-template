@@ -6,6 +6,7 @@ extends Node2D
 @onready var shop_ui: Control = $CanvasLayer/ShopUI
 
 @onready var battle_points_label: Label = $CanvasLayer/BattleUI/BattlePointsLabel
+@onready var progress_label: Label = $CanvasLayer/BattleUI/ProgressLabel
 @onready var sword_button: ActionButton = $CanvasLayer/BattleUI/SwordButton
 @onready var shield_button: ActionButton = $CanvasLayer/BattleUI/ShieldButton
 @onready var emergency_shop_button: ShopButton = $CanvasLayer/BattleUI/EmergencyShopButton
@@ -72,6 +73,7 @@ func start_battle() -> void:
 	print(current_player.name, current_enemy.name)
 	
 	update_battle_points_label(0)
+	progress_label.text = str(current_progress + 1) + "/" + str(GameManager.enemy_list.size())
 	generate_random_emergency()
 	
 	if current_progress == 0:
@@ -135,10 +137,10 @@ func _on_player_move(
 func generate_random_emergency() -> void:
 	var rng = RandomNumberGenerator.new().randf_range(0.0, 1.0)
 	
-	if rng <= 0.0:
+	if rng <= 0.333:
 		emergency_equipment = GameManager.sword_list.pick_random()
 		is_emergency_repair_type = false
-	elif rng <= 0.0:
+	elif rng <= 0.666:
 		emergency_equipment = GameManager.shield_list.pick_random()
 		is_emergency_repair_type = false
 	else:
@@ -159,6 +161,9 @@ func check_battle_state() -> void:
 	if current_enemy.current_health <= 0:
 		current_progress += 1
 		
+		if (current_progress + 1) >= GameManager.enemy_list.size():
+			SceneManager.go_to_game_won_scene()
+		
 		current_enemy.queue_free()
 		battle_ui.hide()
 		shop_ui.show()
@@ -169,7 +174,7 @@ func check_battle_state() -> void:
 		current_enemy.prepare_next_move()
 	
 	if current_player.current_health <= 0:
-		pass
+		SceneManager.go_to_main_menu_scene()
 
 func _on_sword_bought(_sword: SwordStats) -> void:
 	sword_button.change_equipment(_sword)
