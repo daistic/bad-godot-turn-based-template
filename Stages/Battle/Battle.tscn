@@ -27,14 +27,12 @@ starting_shield = ExtResource("4_4ltgt")
 position = Vector2(195, 367)
 
 [node name="Enemy" parent="." unique_id=1910155187 instance=ExtResource("3_bimg8")]
-visible = false
 position = Vector2(825, 369)
 sleep_probability = 0.25
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1750578369]
 
 [node name="BattleUI" type="Control" parent="CanvasLayer" unique_id=983203250]
-visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -114,13 +112,14 @@ ignore_texture_size = true
 stretch_mode = 5
 
 [node name="ShopUI" type="Control" parent="CanvasLayer" unique_id=661440757]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 1
 
 [node name="ShopMenu" parent="CanvasLayer/ShopUI" unique_id=1723706144 instance=ExtResource("11_epmsi")]
-layout_mode = 0
-anchors_preset = 0
+layout_mode = 1

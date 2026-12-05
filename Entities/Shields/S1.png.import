@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://kqae7w71hhoy"
-path="res://.godot/imported/Stat Up.png-291e1af7f189d54a9b2a7646a7036ce1.ctex"
+uid="uid://o0vxpwdcfyel"
+path="res://.godot/imported/S1.png-ed8c39ff95d89932c80f9b1c690db731.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Temp/Stat Up.png"
-dest_files=["res://.godot/imported/Stat Up.png-291e1af7f189d54a9b2a7646a7036ce1.ctex"]
+source_file="res://Entities/Shields/S1.png"
+dest_files=["res://.godot/imported/S1.png-ed8c39ff95d89932c80f9b1c690db731.ctex"]
 
 [params]
 

@@ -54,6 +54,6 @@ func _on_strong_action_button_pressed() -> void:
 		SignalHub.emit_player_move(true, equipment)
 		
 		equipment.durability -= equipment_max_durability
-		equipment.durability = clampf(equipment.durability, 0.0, INF)
+		equipment.durability = clamp(equipment.durability, 0, INF)
 	
 	update_equipment_ui()

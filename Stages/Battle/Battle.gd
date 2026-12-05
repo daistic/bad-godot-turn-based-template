@@ -2,15 +2,18 @@ class_name Battle
 
 extends Node2D
 
+@onready var battle_ui: Control = $CanvasLayer/BattleUI
+@onready var shop_ui: Control = $CanvasLayer/ShopUI
+
 @onready var battle_points_label: Label = $CanvasLayer/BattleUI/BattlePointsLabel
 @onready var sword_button: ActionButton = $CanvasLayer/BattleUI/SwordButton
 @onready var shield_button: ActionButton = $CanvasLayer/BattleUI/ShieldButton
+@onready var shop_menu: ShopMenu = $CanvasLayer/ShopUI/ShopMenu
+
 
 @export var starting_player_stats: CharacterStats 
 @export var starting_sword: SwordStats
 @export var starting_shield: ShieldStats
-
-var battle_points: int = 0
 
 var current_player: Player
 var current_enemy: Enemy
@@ -42,7 +45,6 @@ func _initialize_battle() -> void:
 func start_battle() -> void:
 	print(current_player.name, current_enemy.name)
 	
-	battle_points = 0
 	update_battle_points_label()
 	
 	current_player.stats = starting_player_stats.duplicate()
@@ -91,7 +93,7 @@ func _on_player_move(
 		
 		current_player.update_health_bar()
 		
-		battle_points += enemy_attack * 100
+		GameManager.battle_points += floori(enemy_attack * 100)
 		update_battle_points_label()
 		
 		print(enemy_damage, " ", current_player.current_health)
@@ -103,6 +105,11 @@ func _on_player_move(
 func check_battle_state() -> void:
 	if current_enemy.current_health <= 0:
 		current_enemy.queue_free()
+		battle_ui.hide()
+		shop_ui.show()
+		shop_menu.setup_shop(current_player)
+		
+		return
 	else:
 		current_enemy.prepare_next_move()
 	
@@ -110,4 +117,8 @@ func check_battle_state() -> void:
 		pass
 
 func update_battle_points_label() -> void:
-	battle_points_label.text = "BP " + str(battle_points)
+	battle_points_label.text = "BP " + str(GameManager.battle_points)
+
+
+func _on_shop_menu_draw() -> void:
+	pass # Replace with function body.

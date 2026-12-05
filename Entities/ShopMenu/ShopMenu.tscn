@@ -5,7 +5,9 @@
 [ext_resource type="FontFile" uid="uid://bw1aosf3nkbme" path="res://Assets/Fonts/batmfa__.ttf" id="2_ox0ef"]
 [ext_resource type="Texture2D" uid="uid://ce4s1unt3x6l5" path="res://Assets/Transparent_texture.png" id="4_nop6c"]
 [ext_resource type="Script" uid="uid://cy6b3mextyjhp" path="res://Common/GameButton.gd" id="5_1rs2b"]
-[ext_resource type="Texture2D" uid="uid://dj6p6ixuqgo8i" path="res://Assets/Temp/Butoon.png" id="6_ps2a2"]
+[ext_resource type="Texture2D" uid="uid://dj6p6ixuqgo8i" path="res://Assets/Butoon.png" id="6_ps2a2"]
+[ext_resource type="Texture2D" uid="uid://kqae7w71hhoy" path="res://Entities/ShopMenu/Icons/Stat Up.png" id="7_1rs2b"]
+[ext_resource type="Texture2D" uid="uid://beja7y7h81nm" path="res://Entities/ShopMenu/Icons/Heal.png" id="8_ps2a2"]
 
 [sub_resource type="Shader" id="Shader_rkuh8"]
 code = "shader_type canvas_item;
@@ -196,7 +198,7 @@ label_settings = SubResource("LabelSettings_0js1b")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="TextureButton" type="TextureButton" parent="." unique_id=774661781]
+[node name="SynthesizeSwordButton" type="TextureButton" parent="." unique_id=774661781]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -213,7 +215,7 @@ texture_normal = ExtResource("4_nop6c")
 ignore_texture_size = true
 script = ExtResource("5_1rs2b")
 
-[node name="NinePatchRect" type="NinePatchRect" parent="TextureButton" unique_id=741573961]
+[node name="NinePatchRect" type="NinePatchRect" parent="SynthesizeSwordButton" unique_id=741573961]
 custom_minimum_size = Vector2(227, 227)
 layout_mode = 1
 anchors_preset = 15
@@ -230,7 +232,25 @@ patch_margin_top = 115
 patch_margin_right = 112
 patch_margin_bottom = 112
 
-[node name="TextureButton2" type="TextureButton" parent="." unique_id=2067392459]
+[node name="MarginContainer" type="MarginContainer" parent="SynthesizeSwordButton/NinePatchRect" unique_id=1401907324]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 35
+theme_override_constants/margin_top = 35
+theme_override_constants/margin_right = 35
+theme_override_constants/margin_bottom = 35
+
+[node name="TextureRect" type="TextureRect" parent="SynthesizeSwordButton/NinePatchRect/MarginContainer" unique_id=307699672]
+layout_mode = 2
+texture = ExtResource("7_1rs2b")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SynthesizeShieldButton" type="TextureButton" parent="." unique_id=2067392459]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -247,7 +267,7 @@ texture_normal = ExtResource("4_nop6c")
 ignore_texture_size = true
 script = ExtResource("5_1rs2b")
 
-[node name="NinePatchRect" type="NinePatchRect" parent="TextureButton2" unique_id=1907398062]
+[node name="NinePatchRect" type="NinePatchRect" parent="SynthesizeShieldButton" unique_id=1907398062]
 custom_minimum_size = Vector2(227, 227)
 layout_mode = 1
 anchors_preset = 15
@@ -264,7 +284,25 @@ patch_margin_top = 115
 patch_margin_right = 112
 patch_margin_bottom = 112
 
-[node name="TextureButton3" type="TextureButton" parent="." unique_id=1078981039]
+[node name="MarginContainer" type="MarginContainer" parent="SynthesizeShieldButton/NinePatchRect" unique_id=1851225267]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 35
+theme_override_constants/margin_top = 35
+theme_override_constants/margin_right = 35
+theme_override_constants/margin_bottom = 35
+
+[node name="TextureRect" type="TextureRect" parent="SynthesizeShieldButton/NinePatchRect/MarginContainer" unique_id=1243995746]
+layout_mode = 2
+texture = ExtResource("7_1rs2b")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="UpgradeButton" type="TextureButton" parent="." unique_id=1078981039]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -281,7 +319,7 @@ texture_normal = ExtResource("4_nop6c")
 ignore_texture_size = true
 script = ExtResource("5_1rs2b")
 
-[node name="NinePatchRect" type="NinePatchRect" parent="TextureButton3" unique_id=1528075971]
+[node name="NinePatchRect" type="NinePatchRect" parent="UpgradeButton" unique_id=1528075971]
 custom_minimum_size = Vector2(227, 227)
 layout_mode = 1
 anchors_preset = 15
@@ -298,7 +336,25 @@ patch_margin_top = 115
 patch_margin_right = 112
 patch_margin_bottom = 112
 
-[node name="TextureButton4" type="TextureButton" parent="." unique_id=550907232]
+[node name="MarginContainer" type="MarginContainer" parent="UpgradeButton/NinePatchRect" unique_id=325714324]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 35
+theme_override_constants/margin_top = 35
+theme_override_constants/margin_right = 35
+theme_override_constants/margin_bottom = 35
+
+[node name="TextureRect" type="TextureRect" parent="UpgradeButton/NinePatchRect/MarginContainer" unique_id=1518757147]
+layout_mode = 2
+texture = ExtResource("7_1rs2b")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RepairButton" type="TextureButton" parent="." unique_id=550907232]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -315,7 +371,7 @@ texture_normal = ExtResource("4_nop6c")
 ignore_texture_size = true
 script = ExtResource("5_1rs2b")
 
-[node name="NinePatchRect" type="NinePatchRect" parent="TextureButton4" unique_id=352461541]
+[node name="NinePatchRect" type="NinePatchRect" parent="RepairButton" unique_id=352461541]
 custom_minimum_size = Vector2(227, 227)
 layout_mode = 1
 anchors_preset = 15
@@ -331,3 +387,24 @@ patch_margin_left = 115
 patch_margin_top = 115
 patch_margin_right = 112
 patch_margin_bottom = 112
+
+[node name="MarginContainer" type="MarginContainer" parent="RepairButton/NinePatchRect" unique_id=1424836977]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 35
+theme_override_constants/margin_top = 35
+theme_override_constants/margin_right = 35
+theme_override_constants/margin_bottom = 35
+
+[node name="TextureRect" type="TextureRect" parent="RepairButton/NinePatchRect/MarginContainer" unique_id=1488489449]
+layout_mode = 2
+texture = ExtResource("8_ps2a2")
+expand_mode = 1
+stretch_mode = 5
+
+[connection signal="pressed" from="UpgradeButton" to="." method="_on_upgrade_button_pressed"]
+[connection signal="pressed" from="RepairButton" to="." method="_on_repair_button_pressed"]

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c1x25ksia0v2p"
-path="res://.godot/imported/S3.png-1d35a5e4789c67a968fa4cf049c416fb.ctex"
+uid="uid://beja7y7h81nm"
+path="res://.godot/imported/Heal.png-7e714628820445ab8a3cb2b1703cc46f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Temp/S3.png"
-dest_files=["res://.godot/imported/S3.png-1d35a5e4789c67a968fa4cf049c416fb.ctex"]
+source_file="res://Entities/ShopMenu/Icons/Heal.png"
+dest_files=["res://.godot/imported/Heal.png-7e714628820445ab8a3cb2b1703cc46f.ctex"]
 
 [params]
 

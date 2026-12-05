@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dj6p6ixuqgo8i"
-path="res://.godot/imported/Butoon.png-078b98d37704a7a5f61ffb6103df44b4.ctex"
+uid="uid://c1x25ksia0v2p"
+path="res://.godot/imported/S3.png-4624f214c021e6aba80d9839ed72f5a7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Temp/Butoon.png"
-dest_files=["res://.godot/imported/Butoon.png-078b98d37704a7a5f61ffb6103df44b4.ctex"]
+source_file="res://Entities/Shields/S3.png"
+dest_files=["res://.godot/imported/S3.png-4624f214c021e6aba80d9839ed72f5a7.ctex"]
 
 [params]
 
