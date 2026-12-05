@@ -65,9 +65,9 @@ func _on_player_move(
 		if is_strong_action:
 			true_damage *= equipment.strong_action_modifier
 		
-		current_enemy.stats.health -= (
-			true_damage - (current_enemy.stats.defence + enemy_defence_modifier)
-			)
+		var total_defence = current_enemy.stats.defence + enemy_defence_modifier
+		var damage_taken = clampf(true_damage - total_defence, 0.0, INF)
+		current_enemy.stats.health -= damage_taken
 		
 		current_enemy.update_health_bar()
 		print(true_damage, " ", current_enemy.stats.health)
@@ -85,9 +85,9 @@ func _on_player_move(
 			current_enemy.stats.attack - 1.5, current_enemy.stats.attack
 		)
 		
-		var enemy_damage = enemy_attack - (
-			current_player.stats.defence + player_defence_modifier
-		)
+		var total_defence = current_player.stats.defence + player_defence_modifier
+		var enemy_damage = clampf(enemy_attack - total_defence, 0.0, INF)
+		current_player.stats.health -= enemy_damage
 		
 		current_player.stats.health -= enemy_damage
 		current_player.update_health_bar()
