@@ -2,9 +2,13 @@
 
 [ext_resource type="Script" uid="uid://ehk8v3pi6dxx" path="res://Stages/Battle/Battle.gd" id="1_83ndo"]
 [ext_resource type="PackedScene" uid="uid://t4a23no7q7m5" path="res://Entities/Player/Player.tscn" id="2_1tc4x"]
+[ext_resource type="Resource" uid="uid://5wwhy5hp27sq" path="res://Entities/Player/PlayerStats.tres" id="2_1wl8m"]
+[ext_resource type="Resource" uid="uid://cdewnx2262kwl" path="res://Entities/Swords/Sword_1.tres" id="3_0jash"]
 [ext_resource type="PackedScene" uid="uid://cnrqk8mi62fin" path="res://Entities/Enemy/Enemy.tscn" id="3_bimg8"]
+[ext_resource type="Resource" uid="uid://mrhe2w7n4pf" path="res://Entities/Shields/Shield_1.tres" id="4_4ltgt"]
 [ext_resource type="FontFile" uid="uid://bw1aosf3nkbme" path="res://Assets/Fonts/batmfa__.ttf" id="4_bimg8"]
 [ext_resource type="Texture2D" uid="uid://jo1cwf6kwrxa" path="res://Assets/white_texture.png" id="5_oc0r4"]
+[ext_resource type="PackedScene" uid="uid://lu4lmbvdahyw" path="res://Entities/ActionButton/SwordButton.tscn" id="8_0jash"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_v5g2k"]
 font = ExtResource("4_bimg8")
@@ -12,6 +16,9 @@ font_size = 24
 
 [node name="Battle" type="Node2D" unique_id=1305757918]
 script = ExtResource("1_83ndo")
+starting_player_stats = ExtResource("2_1wl8m")
+starting_sword = ExtResource("3_0jash")
+starting_shield = ExtResource("4_4ltgt")
 
 [node name="Player" parent="." unique_id=1028172301 instance=ExtResource("2_1tc4x")]
 visible = false
@@ -56,21 +63,15 @@ label_settings = SubResource("LabelSettings_v5g2k")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="SwordButton" type="TextureButton" parent="CanvasLayer/BattleUI" unique_id=1910674496]
+[node name="SwordButton" parent="CanvasLayer/BattleUI" unique_id=628201200 instance=ExtResource("8_0jash")]
 layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 20.0
-offset_top = -57.88501
-offset_right = 60.0
-offset_bottom = -17.88501
-grow_vertical = 0
-texture_normal = ExtResource("5_oc0r4")
-ignore_texture_size = true
-stretch_mode = 5
+offset_left = 0.0
+offset_top = -69.0
+offset_right = 353.0
+offset_bottom = 0.0
 
 [node name="ShieldButton" type="TextureButton" parent="CanvasLayer/BattleUI" unique_id=925705937]
+visible = false
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -85,6 +86,7 @@ ignore_texture_size = true
 stretch_mode = 5
 
 [node name="EmergencyShopButton" type="TextureButton" parent="CanvasLayer/BattleUI" unique_id=623589208]
+visible = false
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0

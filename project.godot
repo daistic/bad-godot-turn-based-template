@@ -16,9 +16,9 @@ config/icon="res://icon.svg"
 
 [autoload]
 
+Global="*uid://dw41memk3i154"
 SignalHub="*uid://d2sr61hvwjrka"
 SceneManager="*uid://bmt2cs1rtpnbt"
-GameManager="*uid://dw41memk3i154"
 SoundManager="*uid://c2c84ufxmryv2"
 
 [display]

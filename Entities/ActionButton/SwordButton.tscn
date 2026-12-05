@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://lu4lmbvdahyw"]
+
+[ext_resource type="Texture2D" uid="uid://jo1cwf6kwrxa" path="res://Assets/white_texture.png" id="1_4kppw"]
+[ext_resource type="Texture2D" uid="uid://ce4s1unt3x6l5" path="res://Assets/Transparent_texture.png" id="1_hkm1q"]
+[ext_resource type="Script" uid="uid://cy6b3mextyjhp" path="res://Common/GameButton.gd" id="2_hkm1q"]
+[ext_resource type="Script" uid="uid://dcdchss3ourtl" path="res://Entities/ActionButton/ActionButton.gd" id="2_nqh4h"]
+[ext_resource type="Texture2D" uid="uid://be2yab0a5ib4c" path="res://Assets/GameButton.png" id="3_hkm1q"]
+
+[node name="EquipmentButton" type="TextureButton" unique_id=628201200]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -84.0
+offset_right = 373.0
+offset_bottom = -15.0
+grow_vertical = 0
+texture_normal = ExtResource("1_hkm1q")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("2_nqh4h")
+
+[node name="ParentTexture" type="NinePatchRect" parent="." unique_id=255621423]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_hkm1q")
+region_rect = Rect2(0, 0, 416, 144)
+
+[node name="SmallActionButton" type="TextureButton" parent="ParentTexture" unique_id=29264164]
+visible = false
+layout_mode = 0
+offset_left = 112.0
+offset_top = -3.0
+offset_right = 152.0
+offset_bottom = 37.0
+mouse_filter = 1
+texture_normal = ExtResource("1_4kppw")
+script = ExtResource("2_hkm1q")
+
+[node name="StrongActionButton" type="TextureButton" parent="ParentTexture" unique_id=1999892777]
+visible = false
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 113.0
+offset_top = -28.0
+offset_right = 153.0
+offset_bottom = 12.0
+grow_vertical = 0
+mouse_filter = 1
+texture_normal = ExtResource("1_4kppw")
+script = ExtResource("2_hkm1q")
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
+[connection signal="pressed" from="ParentTexture/SmallActionButton" to="." method="_on_small_action_button_pressed"]
+[connection signal="pressed" from="ParentTexture/StrongActionButton" to="." method="_on_strong_action_button_pressed"]

@@ -1,7 +1,7 @@
 extends Node
 
 signal player_ready(player: Player)
-signal player_move
+signal player_move(is_strong_action: bool, equipment: EquipmentStats)
 signal player_turn_finished
 signal player_death
 
@@ -13,8 +13,8 @@ signal enemy_death
 func emit_player_ready(_player: Player) -> void:
 	player_ready.emit(_player)
 
-func emit_player_move() -> void:
-	player_move.emit()
+func emit_player_move(_is_strong_action: bool, _equipment: EquipmentStats) -> void:
+	player_move.emit(_is_strong_action, _equipment)
 
 func emit_player_turn_finished() -> void:
 	player_turn_finished.emit()
