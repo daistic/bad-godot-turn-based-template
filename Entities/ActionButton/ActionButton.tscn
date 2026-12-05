@@ -75,7 +75,7 @@ texture = ExtResource("7_imc2e")
 expand_mode = 5
 stretch_mode = 5
 
-[node name="Label" type="Label" parent="ParentTexture/MarginContainer/HBoxContainer" unique_id=1366432265]
+[node name="PowerLabel" type="Label" parent="ParentTexture/MarginContainer/HBoxContainer" unique_id=1366432265]
 layout_mode = 2
 text = "Power:
 10"
@@ -83,7 +83,7 @@ label_settings = SubResource("LabelSettings_lhcwp")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Label2" type="Label" parent="ParentTexture/MarginContainer/HBoxContainer" unique_id=487043681]
+[node name="DurabilityLabel" type="Label" parent="ParentTexture/MarginContainer/HBoxContainer" unique_id=487043681]
 layout_mode = 2
 text = "usage:
 x 3"
@@ -170,4 +170,4 @@ vertical_alignment = 1
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
 [connection signal="pressed" from="ParentTexture/SmallActionButton" to="." method="_on_small_action_button_pressed"]
-[connection signal="pressed" from="ParentTexture/StrongActionButton" to="." method="_on_small_action_button_pressed"]
+[connection signal="pressed" from="ParentTexture/StrongActionButton" to="." method="_on_strong_action_button_pressed"]
