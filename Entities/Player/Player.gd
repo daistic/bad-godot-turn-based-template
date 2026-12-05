@@ -7,8 +7,10 @@ extends Node2D
 
 @export var stats: CharacterStats
 
+var current_health: float
+
 func _ready() -> void:
-	stats.health = stats.max_health
+	current_health = stats.max_health
 	setup_health_bar()
 	
 	SignalHub.emit_player_ready(self)
@@ -16,10 +18,10 @@ func _ready() -> void:
 func setup_health_bar() -> void:
 	health_bar.min_value = 0.0
 	health_bar.max_value = stats.max_health
-	health_bar.value = stats.health
+	health_bar.value = current_health
 	
 	update_health_bar()
 
 func update_health_bar() -> void:
-	health_bar.value = stats.health
-	number_label.text = "%.1f/%.1f" % [stats.health, stats.max_health]
+	health_bar.value = current_health
+	number_label.text = "%.1f/%.1f" % [current_health, stats.max_health]

@@ -67,10 +67,10 @@ func _on_player_move(
 		
 		var total_defence = current_enemy.stats.defence + enemy_defence_modifier
 		var damage_taken = clampf(true_damage - total_defence, 0.0, INF)
-		current_enemy.stats.health -= damage_taken
+		current_enemy.current_health -= damage_taken
 		
 		current_enemy.update_health_bar()
-		print(true_damage, " ", current_enemy.stats.health)
+		print(true_damage, " ", current_enemy.current_health)
 	
 	if equipment is ShieldStats:
 		player_defence_modifier = equipment.defence
@@ -87,27 +87,26 @@ func _on_player_move(
 		
 		var total_defence = current_player.stats.defence + player_defence_modifier
 		var enemy_damage = clampf(enemy_attack - total_defence, 0.0, INF)
-		current_player.stats.health -= enemy_damage
+		current_player.current_health -= enemy_damage
 		
-		current_player.stats.health -= enemy_damage
 		current_player.update_health_bar()
 		
 		battle_points += enemy_attack * 100
 		update_battle_points_label()
 		
-		print(enemy_damage, " ", current_player.stats.health)
+		print(enemy_damage, " ", current_player.current_health)
 	
 	check_battle_state()
 	
 	SignalHub.emit_player_turn_finished()
 
 func check_battle_state() -> void:
-	if current_enemy.stats.health <= 0:
+	if current_enemy.current_health <= 0:
 		pass
 	else:
 		current_enemy.prepare_next_move()
 	
-	if current_player.stats.health <= 0:
+	if current_player.current_health <= 0:
 		pass
 
 func update_battle_points_label() -> void:

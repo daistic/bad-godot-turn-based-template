@@ -13,9 +13,10 @@ enum Moves {ATTACK, DEFEND, SLEEP}
 
 var next_move: Moves
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+var current_health: float
 
 func _ready() -> void:
-	stats.health = stats.max_health
+	current_health = stats.max_health
 	setup_health_bar()
 	
 	SignalHub.enemy_ready.emit(self)
@@ -32,10 +33,10 @@ func prepare_next_move():
 func setup_health_bar() -> void:
 	health_bar.min_value = 0.0
 	health_bar.max_value = stats.max_health
-	health_bar.value = stats.health
+	health_bar.value = current_health
 	
 	update_health_bar()
 
 func update_health_bar() -> void:
-	health_bar.value = stats.health
-	number_label.text = "%.1f/%.1f" % [stats.health, stats.max_health]
+	health_bar.value = current_health
+	number_label.text = "%.1f/%.1f" % [current_health, stats.max_health]
