@@ -1,0 +1,333 @@
+[gd_scene format=3 uid="uid://dwth2kmpg05cp"]
+
+[ext_resource type="Texture2D" uid="uid://b5vgu4p26kvet" path="res://Stages/MainMenu/AfterBattleBlueBG.png" id="1_a3i5o"]
+[ext_resource type="Script" uid="uid://28rtksqs2ceb" path="res://Entities/ShopMenu/ShopMenu.gd" id="2_dw4ub"]
+[ext_resource type="FontFile" uid="uid://bw1aosf3nkbme" path="res://Assets/Fonts/batmfa__.ttf" id="2_ox0ef"]
+[ext_resource type="Texture2D" uid="uid://ce4s1unt3x6l5" path="res://Assets/Transparent_texture.png" id="4_nop6c"]
+[ext_resource type="Script" uid="uid://cy6b3mextyjhp" path="res://Common/GameButton.gd" id="5_1rs2b"]
+[ext_resource type="Texture2D" uid="uid://dj6p6ixuqgo8i" path="res://Assets/Temp/Butoon.png" id="6_ps2a2"]
+
+[sub_resource type="Shader" id="Shader_rkuh8"]
+code = "shader_type canvas_item;
+
+uniform sampler2D texture_albedo : source_color;
+uniform vec4 color_top : source_color = vec4(1.0, 0.0, 0.0, 1.0);
+uniform vec4 color_bottom : source_color = vec4(0.0, 0.0, 1.0, 1.0);
+uniform float position : hint_range(-0.5, 0.5) = 0.0;
+uniform float blend : hint_range(0.5, 2.0) = 0.5;
+uniform float angle : hint_range(0.0, 360.0) = 90.0;
+
+uniform float line_height_min : hint_range(0.0, 1.0) = 0.01;
+uniform float line_height_max : hint_range(0.0, 1.0) = 0.1;
+uniform int num_lines : hint_range(1, 10) = 6;
+uniform float speed : hint_range(0.0, 1.0) = 0.1;
+uniform float vertical_origin : hint_range(0.0, 1.0) = 0.0;
+
+uniform float self_modulate_alpha : hint_range(0.0, 1.0) = 1.0; // NEW transparency multiplier
+
+void fragment() {
+    vec4 tex_color = texture(texture_albedo, UV);
+
+    float pivot = position + 0.5;
+    vec2 uv = UV - vec2(pivot);
+    float radians_angle = radians(angle);
+    float rotated = uv.x * cos(radians_angle) - uv.y * sin(radians_angle);
+    float pos = smoothstep((1.0 - blend) + position, blend + 0.0001 + position, rotated + pivot);
+    vec3 gradient_color = mix(color_bottom.rgb, color_top.rgb, pos);
+
+    float alpha = tex_color.a;
+
+    float moving_position = mod(TIME * speed, 1.0 + line_height_max);
+    for (int i = 0; i < num_lines; i++) {
+        float line_position = mod(moving_position + float(i) / float(num_lines), 1.0 + line_height_max) - line_height_max;
+        float adjusted_position = vertical_origin + (1.0 - vertical_origin) * line_position;
+        float line_height = mix(line_height_max, line_height_min, clamp(line_position, 0.0, 1.0));
+
+        float line_alpha = smoothstep(adjusted_position - line_height / 2.0, adjusted_position + line_height / 2.0, UV.y)
+                         - smoothstep(adjusted_position + line_height / 2.0, adjusted_position + line_height / 2.0 + 0.01, UV.y);
+        alpha *= (1.0 - line_alpha);
+    }
+
+    // Apply global transparency
+    alpha *= self_modulate_alpha;
+
+    COLOR = vec4(mix(tex_color.rgb, gradient_color, alpha), alpha);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bnage"]
+shader = SubResource("Shader_rkuh8")
+shader_parameter/texture_albedo = ExtResource("1_a3i5o")
+shader_parameter/color_top = Color(0, 0.4509804, 0.9019608, 1)
+shader_parameter/color_bottom = Color(0, 0.7490196, 1, 1)
+shader_parameter/position = 0.11400002916499996
+shader_parameter/blend = 1.33200003952
+shader_parameter/angle = 145.282006900895
+shader_parameter/line_height_min = 0.0
+shader_parameter/line_height_max = 0.0150000007125
+shader_parameter/num_lines = 2
+shader_parameter/speed = 0.1
+shader_parameter/vertical_origin = 0.0
+shader_parameter/self_modulate_alpha = 0.750000035625
+
+[sub_resource type="LabelSettings" id="LabelSettings_lhcwp"]
+font = ExtResource("2_ox0ef")
+font_size = 48
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_epmsi"]
+font = ExtResource("2_ox0ef")
+font_size = 24
+font_color = Color(1, 0.8392157, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3a56x"]
+font = ExtResource("2_ox0ef")
+font_size = 24
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_0js1b"]
+font = ExtResource("2_ox0ef")
+font_size = 22
+font_color = Color(1, 0.8392157, 0, 1)
+
+[node name="ShopMenu" type="TextureRect" unique_id=1723706144]
+material = SubResource("ShaderMaterial_bnage")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 298.0
+offset_top = 115.0
+offset_right = -28.0
+offset_bottom = -103.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_a3i5o")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("2_dw4ub")
+
+[node name="Label" type="Label" parent="." unique_id=2096374809]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -132.0
+offset_top = 41.0
+offset_right = 128.0
+offset_bottom = 74.0
+grow_horizontal = 2
+text = "Battle won"
+label_settings = SubResource("LabelSettings_lhcwp")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="." unique_id=2130339351]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -216.0
+offset_top = 96.0
+offset_right = 214.0
+offset_bottom = 129.0
+grow_horizontal = 2
+text = "Prepare for next Battle"
+label_settings = SubResource("LabelSettings_epmsi")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BPLabel" type="Label" parent="." unique_id=325629541]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -70.0
+offset_top = 146.0
+offset_right = 66.0
+offset_bottom = 179.0
+grow_horizontal = 2
+text = "BP: "
+label_settings = SubResource("LabelSettings_3a56x")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label3" type="Label" parent="." unique_id=1628020050]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -338.0
+offset_top = 208.0
+offset_right = -149.0
+offset_bottom = 241.0
+grow_horizontal = 2
+text = "synthesize"
+label_settings = SubResource("LabelSettings_0js1b")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label4" type="Label" parent="." unique_id=1040383829]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -93.0
+offset_top = 207.0
+offset_right = 96.0
+offset_bottom = 240.0
+grow_horizontal = 2
+text = "Upgrade"
+label_settings = SubResource("LabelSettings_0js1b")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label5" type="Label" parent="." unique_id=1168719070]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 153.0
+offset_top = 206.0
+offset_right = 342.0
+offset_bottom = 239.0
+grow_horizontal = 2
+text = "Repair"
+label_settings = SubResource("LabelSettings_0js1b")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=774661781]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -265.0
+offset_top = -174.0
+offset_right = -225.0
+offset_bottom = -134.0
+grow_horizontal = 2
+grow_vertical = 0
+texture_normal = ExtResource("4_nop6c")
+ignore_texture_size = true
+script = ExtResource("5_1rs2b")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="TextureButton" unique_id=741573961]
+custom_minimum_size = Vector2(227, 227)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.25, 0.25)
+pivot_offset = Vector2(113.5, 113.5)
+texture = ExtResource("6_ps2a2")
+region_rect = Rect2(69, 69, 331, 331)
+patch_margin_left = 115
+patch_margin_top = 115
+patch_margin_right = 112
+patch_margin_bottom = 112
+
+[node name="TextureButton2" type="TextureButton" parent="." unique_id=2067392459]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -264.0
+offset_top = -85.0
+offset_right = -224.0
+offset_bottom = -45.0
+grow_horizontal = 2
+grow_vertical = 0
+texture_normal = ExtResource("4_nop6c")
+ignore_texture_size = true
+script = ExtResource("5_1rs2b")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="TextureButton2" unique_id=1907398062]
+custom_minimum_size = Vector2(227, 227)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.25, 0.25)
+pivot_offset = Vector2(113.5, 113.5)
+texture = ExtResource("6_ps2a2")
+region_rect = Rect2(69, 69, 331, 331)
+patch_margin_left = 115
+patch_margin_top = 115
+patch_margin_right = 112
+patch_margin_bottom = 112
+
+[node name="TextureButton3" type="TextureButton" parent="." unique_id=1078981039]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -30.0
+offset_top = -137.0
+offset_right = 10.0
+offset_bottom = -97.0
+grow_horizontal = 2
+grow_vertical = 0
+texture_normal = ExtResource("4_nop6c")
+ignore_texture_size = true
+script = ExtResource("5_1rs2b")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="TextureButton3" unique_id=1528075971]
+custom_minimum_size = Vector2(227, 227)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.25, 0.25)
+pivot_offset = Vector2(113.5, 113.5)
+texture = ExtResource("6_ps2a2")
+region_rect = Rect2(69, 69, 331, 331)
+patch_margin_left = 115
+patch_margin_top = 115
+patch_margin_right = 112
+patch_margin_bottom = 112
+
+[node name="TextureButton4" type="TextureButton" parent="." unique_id=550907232]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 223.0
+offset_top = -137.0
+offset_right = 263.0
+offset_bottom = -97.0
+grow_horizontal = 2
+grow_vertical = 0
+texture_normal = ExtResource("4_nop6c")
+ignore_texture_size = true
+script = ExtResource("5_1rs2b")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="TextureButton4" unique_id=352461541]
+custom_minimum_size = Vector2(227, 227)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.25, 0.25)
+pivot_offset = Vector2(113.5, 113.5)
+texture = ExtResource("6_ps2a2")
+region_rect = Rect2(69, 69, 331, 331)
+patch_margin_left = 115
+patch_margin_top = 115
+patch_margin_right = 112
+patch_margin_bottom = 112

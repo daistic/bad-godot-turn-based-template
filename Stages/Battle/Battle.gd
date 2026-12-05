@@ -102,7 +102,7 @@ func _on_player_move(
 
 func check_battle_state() -> void:
 	if current_enemy.current_health <= 0:
-		pass
+		current_enemy.queue_free()
 	else:
 		current_enemy.prepare_next_move()
 	
