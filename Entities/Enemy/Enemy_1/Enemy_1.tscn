@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://csq7op3wu3j42"]
+
+[ext_resource type="PackedScene" uid="uid://cnrqk8mi62fin" path="res://Entities/Enemy/Enemy.tscn" id="1_s23hk"]
+[ext_resource type="Resource" uid="uid://c7i4dyt60jde7" path="res://Entities/Enemy/Enemy_1/enemy_1_stats.tres" id="2_x5r33"]
+
+[node name="Enemy1" unique_id=1910155187 instance=ExtResource("1_s23hk")]
+stats = ExtResource("2_x5r33")

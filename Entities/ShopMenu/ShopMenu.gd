@@ -81,3 +81,6 @@ func _on_synthesize_shield_button_pressed() -> void:
 	SignalHub.emit_shield_bought(shield_on_stock)
 	
 	_update_bp_label(shield_on_stock.bp_cost)
+
+func _on_next_battle_pressed() -> void:
+	SignalHub.emit_new_battle()

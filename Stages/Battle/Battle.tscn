@@ -4,7 +4,6 @@
 [ext_resource type="PackedScene" uid="uid://t4a23no7q7m5" path="res://Entities/Player/Player.tscn" id="2_1tc4x"]
 [ext_resource type="Resource" uid="uid://5wwhy5hp27sq" path="res://Entities/Player/PlayerStats.tres" id="2_1wl8m"]
 [ext_resource type="Resource" uid="uid://cdewnx2262kwl" path="res://Entities/Swords/Sword_1.tres" id="3_0jash"]
-[ext_resource type="PackedScene" uid="uid://cnrqk8mi62fin" path="res://Entities/Enemy/Enemy.tscn" id="3_bimg8"]
 [ext_resource type="Resource" uid="uid://mrhe2w7n4pf" path="res://Entities/Shields/Shield_1.tres" id="4_4ltgt"]
 [ext_resource type="FontFile" uid="uid://bw1aosf3nkbme" path="res://Assets/Fonts/batmfa__.ttf" id="4_bimg8"]
 [ext_resource type="Texture2D" uid="uid://jo1cwf6kwrxa" path="res://Assets/white_texture.png" id="5_oc0r4"]
@@ -26,9 +25,8 @@ starting_shield = ExtResource("4_4ltgt")
 [node name="Player" parent="." unique_id=1028172301 instance=ExtResource("2_1tc4x")]
 position = Vector2(195, 367)
 
-[node name="Enemy" parent="." unique_id=1910155187 instance=ExtResource("3_bimg8")]
-position = Vector2(825, 369)
-sleep_probability = 0.25
+[node name="EnemySpawnPoint" type="Node2D" parent="." unique_id=704222616]
+position = Vector2(757, 366)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1750578369]
 

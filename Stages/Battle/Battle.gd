@@ -10,6 +10,8 @@ extends Node2D
 @onready var shield_button: ActionButton = $CanvasLayer/BattleUI/ShieldButton
 @onready var shop_menu: ShopMenu = $CanvasLayer/ShopUI/ShopMenu
 
+@onready var enemy_spawn_point: Node2D = $EnemySpawnPoint
+
 @export var starting_player_stats: CharacterStats 
 @export var starting_sword: SwordStats
 @export var starting_shield: ShieldStats
@@ -20,7 +22,11 @@ var current_enemy: Enemy
 var player_defence_modifier: float = 0.0
 var enemy_defence_modifier: float = 0.0
 
+var current_progress: int = 0
+
 func _enter_tree() -> void:
+	SignalHub.new_battle.connect(_on_new_battle)
+	
 	SignalHub.player_ready.connect(_on_player_ready)
 	SignalHub.player_move.connect(_on_player_move)
 	
@@ -28,6 +34,16 @@ func _enter_tree() -> void:
 	
 	SignalHub.sword_bought.connect(_on_sword_bought)
 	SignalHub.shield_bought.connect(_on_shield_bought)
+
+func _ready() -> void:
+	_on_new_battle()
+
+func _on_new_battle() -> void:
+	var new_enemy = GameManager.enemy_list[current_progress].instantiate()
+	enemy_spawn_point.add_child(new_enemy)
+	
+	battle_ui.show()
+	shop_ui.hide()
 
 func _on_player_ready(_player: Player) -> void:
 	current_player = _player
@@ -49,9 +65,10 @@ func start_battle() -> void:
 	
 	update_battle_points_label()
 	
-	current_player.stats = starting_player_stats.duplicate()
-	sword_button.change_equipment(starting_sword)
-	shield_button.change_equipment(starting_shield)
+	if current_progress == 0:
+		current_player.stats = starting_player_stats.duplicate()
+		sword_button.change_equipment(starting_sword)
+		shield_button.change_equipment(starting_shield)
 	
 	current_enemy.stats = current_enemy.stats.duplicate()
 	current_enemy.prepare_next_move()
@@ -106,6 +123,8 @@ func _on_player_move(
 
 func check_battle_state() -> void:
 	if current_enemy.current_health <= 0:
+		current_progress += 1
+		
 		current_enemy.queue_free()
 		battle_ui.hide()
 		shop_ui.show()

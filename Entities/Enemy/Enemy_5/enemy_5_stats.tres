@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="CharacterStats" format=3 uid="uid://crdt65pqup8fl"]
+
+[ext_resource type="Script" uid="uid://bt2needc8fubx" path="res://Common/CharacterStats.gd" id="1_w8hq1"]
+
+[resource]
+script = ExtResource("1_w8hq1")
+max_health = 2.0
+defence = 0.1
+metadata/_custom_type_script = "uid://bt2needc8fubx"

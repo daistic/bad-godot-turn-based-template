@@ -11,6 +11,8 @@ signal enemy_death
 signal sword_bought(sword: SwordStats)
 signal shield_bought(shield: ShieldStats)
 
+signal new_battle
+
 func emit_player_ready(_player: Player) -> void:
 	player_ready.emit(_player)
 
@@ -34,3 +36,6 @@ func emit_sword_bought(_sword: SwordStats) -> void:
 
 func emit_shield_bought(_shield: ShieldStats) -> void:
 	shield_bought.emit(_shield)
+
+func emit_new_battle() -> void:
+	new_battle.emit()

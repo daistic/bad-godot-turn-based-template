@@ -534,3 +534,4 @@ vertical_alignment = 1
 [connection signal="pressed" from="SynthesizeShieldButton" to="." method="_on_synthesize_shield_button_pressed"]
 [connection signal="pressed" from="UpgradeButton" to="." method="_on_upgrade_button_pressed"]
 [connection signal="pressed" from="RepairButton" to="." method="_on_repair_button_pressed"]
+[connection signal="pressed" from="NextBattle" to="." method="_on_next_battle_pressed"]

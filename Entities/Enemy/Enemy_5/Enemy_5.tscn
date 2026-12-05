@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cavn75kb1oxjl"]
+
+[ext_resource type="PackedScene" uid="uid://cnrqk8mi62fin" path="res://Entities/Enemy/Enemy.tscn" id="1_yilpa"]
+[ext_resource type="Resource" uid="uid://crdt65pqup8fl" path="res://Entities/Enemy/Enemy_5/enemy_5_stats.tres" id="2_fp4ai"]
+
+[node name="Enemy" unique_id=1910155187 instance=ExtResource("1_yilpa")]
+stats = ExtResource("2_fp4ai")
