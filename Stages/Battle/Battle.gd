@@ -8,6 +8,7 @@ extends Node2D
 @onready var battle_points_label: Label = $CanvasLayer/BattleUI/BattlePointsLabel
 @onready var sword_button: ActionButton = $CanvasLayer/BattleUI/SwordButton
 @onready var shield_button: ActionButton = $CanvasLayer/BattleUI/ShieldButton
+@onready var emergency_shop_button: ShopButton = $CanvasLayer/BattleUI/EmergencyShopButton
 @onready var shop_menu: ShopMenu = $CanvasLayer/ShopUI/ShopMenu
 
 @onready var enemy_spawn_point: Node2D = $EnemySpawnPoint
@@ -16,6 +17,10 @@ extends Node2D
 @export var starting_sword: SwordStats
 @export var starting_shield: ShieldStats
 
+@export var heal_icon: CompressedTexture2D
+@export var heal_amount: float = 2.0
+@export var emergency_repair_cost: int = 150
+
 var current_player: Player
 var current_enemy: Enemy
 
@@ -23,6 +28,9 @@ var player_defence_modifier: float = 0.0
 var enemy_defence_modifier: float = 0.0
 
 var current_progress: int = 0
+
+var emergency_equipment: EquipmentStats
+var is_emergency_repair_type: bool
 
 func _enter_tree() -> void:
 	SignalHub.new_battle.connect(_on_new_battle)
@@ -63,7 +71,8 @@ func _initialize_battle() -> void:
 func start_battle() -> void:
 	print(current_player.name, current_enemy.name)
 	
-	update_battle_points_label()
+	update_battle_points_label(0)
+	generate_random_emergency()
 	
 	if current_progress == 0:
 		current_player.stats = starting_player_stats.duplicate()
@@ -80,30 +89,31 @@ func _on_player_move(
 	if current_enemy.next_move == Enemy.Moves.DEFEND:
 		enemy_defence_modifier = current_enemy.shield
 	
-	if equipment is SwordStats:
-		var true_damage = equipment.attack
+	if equipment != null:
+		if equipment is SwordStats:
+			var true_damage = equipment.attack
+			
+			if is_strong_action:
+				true_damage *= equipment.strong_action_modifier
+			
+			var total_defence = current_enemy.stats.defence + enemy_defence_modifier
+			var damage_taken = clampf(true_damage - total_defence, 0.0, INF)
+			current_enemy.current_health -= damage_taken
+			
+			current_enemy.update_health_bar()
+			print(true_damage, " ", current_enemy.current_health)
 		
-		if is_strong_action:
-			true_damage *= equipment.strong_action_modifier
-		
-		var total_defence = current_enemy.stats.defence + enemy_defence_modifier
-		var damage_taken = clampf(true_damage - total_defence, 0.0, INF)
-		current_enemy.current_health -= damage_taken
-		
-		current_enemy.update_health_bar()
-		print(true_damage, " ", current_enemy.current_health)
-	
-	if equipment is ShieldStats:
-		player_defence_modifier = equipment.defence
-		
-		if is_strong_action:
-			player_defence_modifier *= equipment.strong_action_modifier
+		if equipment is ShieldStats:
+			player_defence_modifier = equipment.defence
+			
+			if is_strong_action:
+				player_defence_modifier *= equipment.strong_action_modifier
 		
 	
 	if current_enemy.next_move == Enemy.Moves.ATTACK:
 		var rng = RandomNumberGenerator.new()
 		var enemy_attack = rng.randf_range(
-			current_enemy.stats.attack - 1.5, current_enemy.stats.attack
+			current_enemy.stats.attack - 1.3, current_enemy.stats.attack
 		)
 		
 		var total_defence = current_player.stats.defence + player_defence_modifier
@@ -113,13 +123,37 @@ func _on_player_move(
 		current_player.update_health_bar()
 		
 		GameManager.battle_points += floori(enemy_attack * 100)
-		update_battle_points_label()
+		update_battle_points_label(0)
 		
 		print(enemy_damage, " ", current_player.current_health)
 	
 	check_battle_state()
+	generate_random_emergency()
 	
 	SignalHub.emit_player_turn_finished()
+
+func generate_random_emergency() -> void:
+	var rng = RandomNumberGenerator.new().randf_range(0.0, 1.0)
+	
+	if rng <= 0.0:
+		emergency_equipment = GameManager.sword_list.pick_random()
+		is_emergency_repair_type = false
+	elif rng <= 0.0:
+		emergency_equipment = GameManager.shield_list.pick_random()
+		is_emergency_repair_type = false
+	else:
+		emergency_equipment = null
+		is_emergency_repair_type = true
+	
+	draw_emergency_button()
+
+func draw_emergency_button() -> void:
+	if is_emergency_repair_type:
+		emergency_shop_button.texture_rect.texture = heal_icon
+		emergency_shop_button.label.text = str(emergency_repair_cost) + " BP"
+	else:
+		emergency_shop_button.texture_rect.texture = emergency_equipment.icon
+		emergency_shop_button.label.text = str(emergency_equipment.bp_cost + 125) + " BP"
 
 func check_battle_state() -> void:
 	if current_enemy.current_health <= 0:
@@ -145,5 +179,29 @@ func _on_shield_bought(_shield: ShieldStats) -> void:
 	shield_button.change_equipment(_shield)
 	print(_shield.defence)
 
-func update_battle_points_label() -> void:
+func update_battle_points_label(_cost: int) -> void:
+	GameManager.battle_points -= _cost
 	battle_points_label.text = "BP " + str(GameManager.battle_points)
+
+func _on_emergency_shop_button_pressed() -> void:
+	if is_emergency_repair_type:
+		current_player.current_health += heal_amount
+		
+		current_player.current_health = clampf(
+			current_player.current_health,
+			0.0,
+			current_player.stats.max_health
+		)
+		current_player.update_health_bar()
+		
+		update_battle_points_label(emergency_repair_cost)
+	else:
+		if emergency_equipment is SwordStats:
+			SignalHub.emit_sword_bought(emergency_equipment)
+			update_battle_points_label(emergency_equipment.bp_cost + 125)
+		
+		if emergency_equipment is ShieldStats:
+			SignalHub.emit_shield_bought(emergency_equipment)
+			update_battle_points_label(emergency_equipment.bp_cost + 125)
+	
+	SignalHub.emit_player_move(false, null)

@@ -6,21 +6,36 @@
 [ext_resource type="Resource" uid="uid://cdewnx2262kwl" path="res://Entities/Swords/Sword_1.tres" id="3_0jash"]
 [ext_resource type="Resource" uid="uid://mrhe2w7n4pf" path="res://Entities/Shields/Shield_1.tres" id="4_4ltgt"]
 [ext_resource type="FontFile" uid="uid://bw1aosf3nkbme" path="res://Assets/Fonts/batmfa__.ttf" id="4_bimg8"]
-[ext_resource type="Texture2D" uid="uid://jo1cwf6kwrxa" path="res://Assets/white_texture.png" id="5_oc0r4"]
+[ext_resource type="Texture2D" uid="uid://beja7y7h81nm" path="res://Entities/ShopMenu/Icons/Heal.png" id="5_v3g6k"]
 [ext_resource type="Material" uid="uid://c3bu2v5kdbf8e" path="res://Common/resources/font_gradient_material.tres" id="7_4ltgt"]
 [ext_resource type="PackedScene" uid="uid://lu4lmbvdahyw" path="res://Entities/ActionButton/ActionButton.tscn" id="8_0jash"]
+[ext_resource type="Texture2D" uid="uid://ce4s1unt3x6l5" path="res://Assets/Transparent_texture.png" id="9_bnage"]
+[ext_resource type="Script" uid="uid://t38ne68nvdio" path="res://Entities/ShopMenu/ShopButton.gd" id="10_v3g6k"]
 [ext_resource type="PackedScene" uid="uid://dwth2kmpg05cp" path="res://Entities/ShopMenu/ShopMenu.tscn" id="11_epmsi"]
+[ext_resource type="Texture2D" uid="uid://dj6p6ixuqgo8i" path="res://Assets/Butoon.png" id="11_mmpyr"]
+[ext_resource type="Texture2D" uid="uid://kqae7w71hhoy" path="res://Entities/ShopMenu/Icons/Stat Up.png" id="12_1ypfo"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_v5g2k"]
 font = ExtResource("4_bimg8")
 font_size = 32
 font_color = Color(0.22745098, 0.6156863, 0.7490196, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_o5s6t"]
+font = ExtResource("4_bimg8")
+font_size = 22
+font_color = Color(1, 0.8392157, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_t5vkp"]
+font = ExtResource("4_bimg8")
+font_size = 18
+font_color = Color(0, 0, 0, 1)
+
 [node name="Battle" type="Node2D" unique_id=1305757918]
 script = ExtResource("1_83ndo")
 starting_player_stats = ExtResource("2_1wl8m")
 starting_sword = ExtResource("3_0jash")
 starting_shield = ExtResource("4_4ltgt")
+heal_icon = ExtResource("5_v3g6k")
 
 [node name="Player" parent="." unique_id=1028172301 instance=ExtResource("2_1tc4x")]
 position = Vector2(195, 367)
@@ -94,20 +109,76 @@ offset_bottom = -61.0
 grow_horizontal = 1
 grow_vertical = 0
 
-[node name="EmergencyShopButton" type="TextureButton" parent="CanvasLayer/BattleUI" unique_id=623589208]
-visible = false
-layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 279.0
-offset_top = -58.0
-offset_right = 319.0
-offset_bottom = -18.0
+[node name="Label" type="Label" parent="CanvasLayer/BattleUI" unique_id=1147730441]
+layout_mode = 0
+offset_left = 953.0
+offset_top = 517.0
+offset_right = 1119.0
+offset_bottom = 540.0
+grow_horizontal = 2
+text = "emergency"
+label_settings = SubResource("LabelSettings_o5s6t")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EmergencyShopButton" type="TextureButton" parent="CanvasLayer/BattleUI" unique_id=1167128391]
+layout_mode = 0
+offset_left = 953.0
+offset_top = 575.0
+offset_right = 1119.0
+offset_bottom = 575.0
+grow_horizontal = 2
 grow_vertical = 0
-texture_normal = ExtResource("5_oc0r4")
+texture_normal = ExtResource("9_bnage")
 ignore_texture_size = true
+script = ExtResource("10_v3g6k")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="CanvasLayer/BattleUI/EmergencyShopButton" unique_id=460397311]
+custom_minimum_size = Vector2(227, 227)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.25, 0.25)
+pivot_offset = Vector2(113.5, 113.5)
+texture = ExtResource("11_mmpyr")
+region_rect = Rect2(69, 69, 331, 331)
+patch_margin_left = 115
+patch_margin_top = 115
+patch_margin_right = 112
+patch_margin_bottom = 112
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/BattleUI/EmergencyShopButton/NinePatchRect" unique_id=1426132345]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 35
+theme_override_constants/margin_top = 35
+theme_override_constants/margin_right = 35
+theme_override_constants/margin_bottom = 35
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/BattleUI/EmergencyShopButton/NinePatchRect/MarginContainer" unique_id=1323593669]
+layout_mode = 2
+texture = ExtResource("12_1ypfo")
+expand_mode = 1
 stretch_mode = 5
+
+[node name="Label" type="Label" parent="CanvasLayer/BattleUI/EmergencyShopButton" unique_id=1724857762]
+layout_mode = 0
+offset_top = 35.0
+offset_right = 166.0
+offset_bottom = 54.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "100 BP"
+label_settings = SubResource("LabelSettings_t5vkp")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="ShopUI" type="Control" parent="CanvasLayer" unique_id=661440757]
 visible = false
@@ -123,3 +194,5 @@ mouse_filter = 1
 layout_mode = 1
 offset_left = -273.0
 offset_right = 553.0
+
+[connection signal="pressed" from="CanvasLayer/BattleUI/EmergencyShopButton" to="." method="_on_emergency_shop_button_pressed"]
