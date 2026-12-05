@@ -10,7 +10,6 @@ extends Node2D
 @onready var shield_button: ActionButton = $CanvasLayer/BattleUI/ShieldButton
 @onready var shop_menu: ShopMenu = $CanvasLayer/ShopUI/ShopMenu
 
-
 @export var starting_player_stats: CharacterStats 
 @export var starting_sword: SwordStats
 @export var starting_shield: ShieldStats
@@ -26,6 +25,9 @@ func _enter_tree() -> void:
 	SignalHub.player_move.connect(_on_player_move)
 	
 	SignalHub.enemy_ready.connect(_on_enemy_ready)
+	
+	SignalHub.sword_bought.connect(_on_sword_bought)
+	SignalHub.shield_bought.connect(_on_shield_bought)
 
 func _on_player_ready(_player: Player) -> void:
 	current_player = _player
@@ -116,9 +118,13 @@ func check_battle_state() -> void:
 	if current_player.current_health <= 0:
 		pass
 
+func _on_sword_bought(_sword: SwordStats) -> void:
+	sword_button.change_equipment(_sword)
+	print(_sword.attack)
+
+func _on_shield_bought(_shield: ShieldStats) -> void:
+	shield_button.change_equipment(_shield)
+	print(_shield.defence)
+
 func update_battle_points_label() -> void:
 	battle_points_label.text = "BP " + str(GameManager.battle_points)
-
-
-func _on_shop_menu_draw() -> void:
-	pass # Replace with function body.

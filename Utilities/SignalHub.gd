@@ -6,9 +6,10 @@ signal player_turn_finished
 signal player_death
 
 signal enemy_ready(enemy: Enemy)
-#signal enemy_move
-#signal enemy_turn_finished
 signal enemy_death
+
+signal sword_bought(sword: SwordStats)
+signal shield_bought(shield: ShieldStats)
 
 func emit_player_ready(_player: Player) -> void:
 	player_ready.emit(_player)
@@ -25,11 +26,11 @@ func emit_player_death() -> void:
 func emit_enemy_ready(_enemy: Enemy) -> void:
 	enemy_ready.emit(_enemy)
 
-#func emit_enemy_move() -> void:
-	#enemy_move.emit()
-#
-#func emit_enemy_turn_finished() -> void:
-	#enemy_turn_finished.emit()
-
 func emit_enemy_death() -> void:
 	enemy_death.emit()
+
+func emit_sword_bought(_sword: SwordStats) -> void:
+	sword_bought.emit(_sword)
+
+func emit_shield_bought(_shield: ShieldStats) -> void:
+	shield_bought.emit(_shield)
