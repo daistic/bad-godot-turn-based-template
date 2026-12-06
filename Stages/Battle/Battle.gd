@@ -91,6 +91,8 @@ func _on_player_move(
 	
 	if current_enemy.next_move == Enemy.Moves.DEFEND:
 		enemy_defence_modifier = current_enemy.shield
+		
+		current_enemy.play_block_animation()
 	
 	if equipment != null:
 		if equipment is SwordStats:
@@ -103,6 +105,7 @@ func _on_player_move(
 			var damage_taken = clampf(true_damage - total_defence, 0.0, INF)
 			current_enemy.current_health -= damage_taken
 			
+			current_enemy.play_slash_animation()
 			current_enemy.update_health_bar()
 			print(true_damage, " ", current_enemy.current_health)
 		
@@ -111,7 +114,9 @@ func _on_player_move(
 			
 			if is_strong_action:
 				player_defence_modifier *= equipment.strong_action_modifier
-		
+			
+			current_player.play_block_animation()
+	
 	
 	if current_enemy.next_move == Enemy.Moves.ATTACK:
 		var rng = RandomNumberGenerator.new()
@@ -123,6 +128,7 @@ func _on_player_move(
 		var enemy_damage = clampf(enemy_attack - total_defence, 0.0, INF)
 		current_player.current_health -= enemy_damage
 		
+		current_player.play_slash_animation()
 		current_player.update_health_bar()
 		
 		GameManager.battle_points += floori(enemy_attack * 100)
