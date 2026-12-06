@@ -53,6 +53,9 @@ func _update_bp_label(bp_cost: int = 0) -> void:
 	bp_label.text = "BP: " + str(GameManager.battle_points)
 
 func _on_upgrade_button_pressed() -> void:
+	if (GameManager.battle_points - upgrade_cost) <= 0:
+		return
+	
 	buying_player.stats.max_health += upgrade_health_amount
 	buying_player.stats.attack += upgrrade_attack_amount
 	buying_player.stats.defence += upgrade_defence_amount
@@ -61,6 +64,9 @@ func _on_upgrade_button_pressed() -> void:
 	_update_bp_label(upgrade_cost)
 
 func _on_repair_button_pressed() -> void:
+	if (GameManager.battle_points - repair_cost) <= 0:
+		return
+	
 	buying_player.current_health += heal_amount
 	
 	buying_player.current_health = clampf(
@@ -73,11 +79,17 @@ func _on_repair_button_pressed() -> void:
 	_update_bp_label(repair_cost)
 
 func _on_synthesize_sword_button_pressed() -> void:
+	if (GameManager.battle_points - sword_on_stock.bp_cost) <= 0:
+		return
+	
 	SignalHub.emit_sword_bought(sword_on_stock)
 	
 	_update_bp_label(sword_on_stock.bp_cost)
 
 func _on_synthesize_shield_button_pressed() -> void:
+	if (GameManager.battle_points - shield_on_stock.bp_cost) <= 0:
+		return
+	
 	SignalHub.emit_shield_bought(shield_on_stock)
 	
 	_update_bp_label(shield_on_stock.bp_cost)

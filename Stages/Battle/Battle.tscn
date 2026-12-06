@@ -38,7 +38,7 @@ starting_shield = ExtResource("4_4ltgt")
 heal_icon = ExtResource("5_v3g6k")
 
 [node name="Player" parent="." unique_id=1028172301 instance=ExtResource("2_1tc4x")]
-position = Vector2(195, 367)
+position = Vector2(253, 374)
 
 [node name="EnemySpawnPoint" type="Node2D" parent="." unique_id=704222616]
 position = Vector2(757, 366)

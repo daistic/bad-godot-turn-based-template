@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://qiguw5vc067m" path="res://Entities/ActionButton/action_gradient_texture.tres" id="4_yyrd3"]
 [ext_resource type="Script" uid="uid://cy6b3mextyjhp" path="res://Common/GameButton.gd" id="5_vskgk"]
 [ext_resource type="FontFile" uid="uid://bw1aosf3nkbme" path="res://Assets/Fonts/batmfa__.ttf" id="6_jigh1"]
-[ext_resource type="Texture2D" uid="uid://o0vxpwdcfyel" path="res://Entities/Shields/S1.png" id="7_imc2e"]
+[ext_resource type="Texture2D" uid="uid://o0vxpwdcfyel" path="res://Entities/Shields/S0.png" id="7_imc2e"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_lhcwp"]
 font = ExtResource("6_jigh1")

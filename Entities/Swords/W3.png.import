@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://o0vxpwdcfyel"
-path="res://.godot/imported/S1.png-ed8c39ff95d89932c80f9b1c690db731.ctex"
+uid="uid://b6vgdu07lle75"
+path="res://.godot/imported/W3.png-3037e9e9df75581c630d6e305d347646.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Entities/Shields/S1.png"
-dest_files=["res://.godot/imported/S1.png-ed8c39ff95d89932c80f9b1c690db731.ctex"]
+source_file="res://Entities/Swords/W3.png"
+dest_files=["res://.godot/imported/W3.png-3037e9e9df75581c630d6e305d347646.ctex"]
 
 [params]
 

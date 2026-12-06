@@ -1,7 +1,9 @@
 [gd_resource type="Resource" script_class="SwordStats" format=3 uid="uid://cdewnx2262kwl"]
 
+[ext_resource type="Texture2D" uid="uid://cc1v1shunt0v7" path="res://Entities/Swords/W1.png" id="1_fs3vw"]
 [ext_resource type="Script" uid="uid://dm3dqbmwo7dxw" path="res://Common/SwordStats.gd" id="1_oikri"]
 
 [resource]
 script = ExtResource("1_oikri")
+icon = ExtResource("1_fs3vw")
 metadata/_custom_type_script = "uid://dm3dqbmwo7dxw"

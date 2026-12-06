@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="ShieldStats" format=3 uid="uid://cvxa25tuiejgo"]
 
-[ext_resource type="Texture2D" uid="uid://d2du7gqe42pq3" path="res://Entities/Shields/S2.png" id="1_0r01e"]
+[ext_resource type="Texture2D" uid="uid://b3tt843mom5bj" path="res://Entities/Shields/S2 (2).png" id="1_0r01e"]
 [ext_resource type="Script" uid="uid://diytcfruncxor" path="res://Common/ShieldStats.gd" id="1_ec5y6"]
 
 [resource]

@@ -21,6 +21,7 @@ extends Node2D
 @export var heal_icon: CompressedTexture2D
 @export var heal_amount: float = 2.0
 @export var emergency_repair_cost: int = 150
+@export var emergency_equipment_cost_modifier: int = 125
 
 var current_player: Player
 var current_enemy: Enemy
@@ -155,13 +156,13 @@ func draw_emergency_button() -> void:
 		emergency_shop_button.label.text = str(emergency_repair_cost) + " BP"
 	else:
 		emergency_shop_button.texture_rect.texture = emergency_equipment.icon
-		emergency_shop_button.label.text = str(emergency_equipment.bp_cost + 125) + " BP"
+		emergency_shop_button.label.text = str(emergency_equipment.bp_cost + emergency_equipment_cost_modifier) + " BP"
 
 func check_battle_state() -> void:
 	if current_enemy.current_health <= 0:
 		current_progress += 1
 		
-		if (current_progress + 1) >= GameManager.enemy_list.size():
+		if (current_progress + 1) > GameManager.enemy_list.size():
 			SceneManager.go_to_game_won_scene()
 		
 		current_enemy.queue_free()
@@ -190,6 +191,9 @@ func update_battle_points_label(_cost: int) -> void:
 
 func _on_emergency_shop_button_pressed() -> void:
 	if is_emergency_repair_type:
+		if (GameManager.battle_points - emergency_repair_cost) <= 0:
+			return
+		
 		current_player.current_health += heal_amount
 		
 		current_player.current_health = clampf(
@@ -201,12 +205,15 @@ func _on_emergency_shop_button_pressed() -> void:
 		
 		update_battle_points_label(emergency_repair_cost)
 	else:
+		if (GameManager.battle_points - (emergency_equipment.bp_cost + emergency_equipment_cost_modifier)) <= 0:
+			return
+		
 		if emergency_equipment is SwordStats:
 			SignalHub.emit_sword_bought(emergency_equipment)
-			update_battle_points_label(emergency_equipment.bp_cost + 125)
+			update_battle_points_label(emergency_equipment.bp_cost + emergency_equipment_cost_modifier)
 		
 		if emergency_equipment is ShieldStats:
 			SignalHub.emit_shield_bought(emergency_equipment)
-			update_battle_points_label(emergency_equipment.bp_cost + 125)
+			update_battle_points_label(emergency_equipment.bp_cost + emergency_equipment_cost_modifier)
 	
 	SignalHub.emit_player_move(false, null)
