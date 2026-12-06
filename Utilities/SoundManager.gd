@@ -7,7 +7,7 @@ const BGM_MAP: Dictionary[String, AudioStream] = {
 
 const SFX_MAP: Dictionary[String, AudioStream] = {
 	"Attack": preload("uid://dcx8ru23m2pcx"),
-	"Click": preload("uid://bkfrpemqbhfj2"),
+	"Click": preload("uid://gvj10i4dkigb"),
 	"Heal": preload("uid://ckip0iov0ko7i"),
 	"Purchase": preload("uid://b2cqpiycj1xer"),
 	"Shield": preload("uid://bi0b45xgrbt1o")
