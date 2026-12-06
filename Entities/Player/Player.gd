@@ -4,6 +4,7 @@ extends Node2D
 
 @onready var health_bar: TextureProgressBar = $HealthBar
 @onready var number_label: Label = $HealthBar/NumberLabel
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 @export var stats: CharacterStats
 
@@ -12,6 +13,7 @@ var current_health: float
 func _ready() -> void:
 	current_health = stats.max_health
 	setup_health_bar()
+	animation_player.play("Player_Animation")
 	
 	SignalHub.emit_player_ready(self)
 

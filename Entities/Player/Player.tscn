@@ -16,13 +16,70 @@ font = ExtResource("5_an6q6")
 font_size = 24
 font_color = Color(1, 0.8392157, 0, 1)
 
+[sub_resource type="Animation" id="Animation_an6q6"]
+resource_name = "Player_Animation"
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Skeleton2D/Body/Head:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 0.27739263),
+"update": 0,
+"values": [Vector2(-1, -68), Vector2(-2.215, -64)]
+}
+
+[sub_resource type="Animation" id="Animation_t38ms"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Skeleton2D/Body/Head:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-1, -68)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hj1c0"]
+_data = {
+&"Player_Animation": SubResource("Animation_an6q6"),
+&"RESET": SubResource("Animation_t38ms")
+}
+
 [node name="Player" type="Node2D" unique_id=1028172301]
 script = ExtResource("1_e5kic")
 stats = ExtResource("2_ww0jn")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1886116695]
+[node name="Sprite2D2" type="Polygon2D" parent="." unique_id=461545907]
+position = Vector2(1, -1)
 scale = Vector2(0.5, 0.5)
+offset = Vector2(-68, -202)
 texture = ExtResource("3_an6q6")
+skeleton = NodePath("Skeleton2D")
+polygon = PackedVector2Array(26.605892, 60.02658, 25.741467, 27.605953, 38.277588, 3.637745, 60.516663, -4.701912, 95.728546, -4.238598, 114.72441, 13.830654, 113.33449, 55.528927, 105.93425, 75.05147, 82.75575, 99.54376, 110.09129, 104.64021, 124.920715, 129.65942, 127.70061, 175.06421, 127.70061, 226.49207, 111.484604, 247.3412, 89.710846, 341.39545, 90.63747, 373.3641, 119.827934, 405.3332, 119.36462, 420.62256, 71.17994, 415.98938, 47.550926, 423.86572, 18.825447, 421.08585, 7.2425995, 365.02484, 19.287247, 284.40448, 17.8973, 245.48611, 1.6813049, 239.92633, -7.1240005, 188.03648, -6.6606903, 127.34233, 20.674835, 98.15354, 47.08374, 96.763596, 47.127823, 89.44806, 58.47429, 93.230225, 75.31099, 100.0625, 81.28924, 95.1823, 93.48974, 82.85979, 104.95821, 72.489365, 104.5922, 74.19743, 95.56383, 84.811874, 81.41124, 98.11042, 74.82297, 101.77057, 55.302162, 96.890366, 46.883812, 93.47423)
+uv = PackedVector2Array(26.605892, 60.02658, 25.741467, 27.605953, 38.277588, 3.637745, 60.516663, -4.701912, 95.728546, -4.238598, 114.72441, 13.830654, 113.33449, 55.528927, 105.93425, 75.05147, 82.75575, 99.54376, 110.09129, 104.64021, 124.920715, 129.65942, 127.70061, 175.06421, 127.70061, 226.49207, 111.484604, 247.3412, 89.710846, 341.39545, 90.63747, 373.3641, 119.827934, 405.3332, 119.36462, 420.62256, 71.17994, 415.98938, 47.550926, 423.86572, 18.825447, 421.08585, 7.2425995, 365.02484, 19.287247, 284.40448, 17.8973, 245.48611, 1.6813049, 239.92633, -7.1240005, 188.03648, -6.6606903, 127.34233, 20.674835, 98.15354, 47.08374, 96.763596, 47.127823, 89.44806, 58.47429, 93.230225, 75.31099, 100.0625, 81.28924, 95.1823, 93.48974, 82.85979, 104.95821, 72.489365, 104.5922, 74.19743, 95.56383, 84.811874, 81.41124, 98.11042, 74.82297, 101.77057, 55.302162, 96.890366, 46.883812, 93.47423)
+polygons = [[1, 2, 3], [3, 4, 6], [4, 5, 6], [0, 1, 6], [1, 3, 6], [8, 9, 10], [11, 12, 13], [15, 16, 18], [16, 17, 18], [19, 20, 21], [14, 15, 21], [15, 18, 21], [18, 19, 21], [13, 14, 22], [14, 21, 22], [11, 13, 23], [13, 22, 23], [23, 24, 25], [11, 23, 25], [26, 27, 28], [25, 26, 28], [0, 29, 30], [30, 31, 32], [30, 32, 33], [0, 30, 33], [6, 7, 34], [0, 6, 34], [0, 33, 34], [33, 34, 35], [7, 34, 35], [33, 35, 36], [7, 35, 36], [8, 32, 36], [32, 33, 36], [8, 31, 37], [31, 32, 37], [8, 32, 37], [10, 11, 38], [8, 10, 38], [8, 31, 38], [25, 28, 38], [11, 25, 38], [30, 31, 38], [30, 38, 39], [28, 38, 39], [29, 30, 39], [29, 39, 40], [28, 39, 40]]
+bones = ["Body", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0), "Body/Head", PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1)]
+internal_vertex_count = 12
+
+[node name="Skeleton2D" type="Skeleton2D" parent="Sprite2D2" unique_id=1034246725]
+position = Vector2(-6, -34)
+scale = Vector2(2, 2)
+
+[node name="Body" type="Bone2D" parent="Sprite2D2/Skeleton2D" unique_id=91655681]
+position = Vector2(3, 19)
+rest = Transform2D(1, 0, 0, 1, 3, 19)
+
+[node name="Head" type="Bone2D" parent="Sprite2D2/Skeleton2D/Body" unique_id=1066071244]
+position = Vector2(-1, -68)
+rest = Transform2D(1, 0, 0, 1, -1, -68)
 
 [node name="HealthBar" type="TextureProgressBar" parent="." unique_id=341764708]
 offset_left = -85.0
@@ -61,3 +118,7 @@ text = "HP"
 label_settings = SubResource("LabelSettings_an6q6")
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1137198428]
+root_node = NodePath("../Sprite2D2")
+libraries/ = SubResource("AnimationLibrary_hj1c0")
