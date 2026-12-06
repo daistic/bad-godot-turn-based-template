@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://c2xtkacseghkx" path="res://Entities/Enemy/Enemy (1).png" id="6_a077d"]
 [ext_resource type="Texture2D" uid="uid://gv0h7cifwrmt" path="res://Assets/battle_animation/Block_Red_strip.png" id="9_a077d"]
 [ext_resource type="Texture2D" uid="uid://cbbr7xu3dq2j1" path="res://Assets/battle_animation/Slash_2_Blue_strip.png" id="10_u8o2d"]
+[ext_resource type="Texture2D" uid="uid://jo1cwf6kwrxa" path="res://Assets/white_texture.png" id="11_u8o2d"]
 
 [sub_resource type="Gradient" id="Gradient_o005a"]
 offsets = PackedFloat32Array(0, 0.7540793, 1)
@@ -265,17 +266,54 @@ _data = {
 &"RESET": SubResource("Animation_u8o2d")
 }
 
+[sub_resource type="LabelSettings" id="LabelSettings_v5g2k"]
+font = ExtResource("4_7s3rp")
+font_size = 12
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Animation" id="Animation_0p0qh"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ShortMessage:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_k11i2"]
+resource_name = "show_message"
+length = 3.5000000000000004
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ShortMessage:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3.4333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_oe1wn"]
+_data = {
+&"RESET": SubResource("Animation_0p0qh"),
+&"show_message": SubResource("Animation_k11i2")
+}
+
 [node name="Enemy" type="Node2D" unique_id=1910155187]
 script = ExtResource("1_m2t2i")
 stats = ExtResource("2_t7hpb")
 attack_icon = ExtResource("3_y11p7")
 shield_icon = ExtResource("4_y11p7")
 sleep_icon = ExtResource("5_y11p7")
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1609196223]
-visible = false
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("6_a077d")
 
 [node name="Sprite2D2" type="Polygon2D" parent="." unique_id=730908679]
 position = Vector2(-42, -127)
@@ -393,6 +431,32 @@ flip_h = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1817795999]
 libraries/ = SubResource("AnimationLibrary_0p0qh")
+
+[node name="ShortMessage" type="TextureRect" parent="." unique_id=47638852]
+offset_left = -288.0
+offset_top = -93.0
+offset_right = -90.0
+offset_bottom = -39.0
+texture = ExtResource("11_u8o2d")
+expand_mode = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="ShortMessage" unique_id=807143972]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="ShortMessage/MarginContainer" unique_id=947085555]
+custom_minimum_size = Vector2(180, 50)
+layout_mode = 2
+text = "we need her. to fix this..."
+label_settings = SubResource("LabelSettings_v5g2k")
+autowrap_mode = 2
+
+[node name="MessageAnimation" type="AnimationPlayer" parent="." unique_id=683760524]
+libraries/ = SubResource("AnimationLibrary_oe1wn")
 
 [connection signal="animation_finished" from="SlashAnimation" to="." method="_on_slash_animation_animation_finished"]
 [connection signal="animation_finished" from="BlockAnimation" to="." method="_on_block_animation_animation_finished"]

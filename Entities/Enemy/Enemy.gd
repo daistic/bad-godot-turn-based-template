@@ -8,6 +8,7 @@ extends Node2D
 @onready var slash_animation: AnimatedSprite2D = $SlashAnimation
 @onready var block_animation: AnimatedSprite2D = $BlockAnimation
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var message_animation: AnimationPlayer = $MessageAnimation
 
 @export var stats: CharacterStats
 @export var shield: float = 0.5
@@ -26,6 +27,7 @@ func _ready() -> void:
 	current_health = stats.max_health
 	setup_health_bar()
 	animation_player.play("Idle")
+	message_animation.play("show_message")
 	
 	SignalHub.enemy_ready.emit(self)
 
