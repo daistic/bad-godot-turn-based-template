@@ -10,11 +10,11 @@
 
 [sub_resource type="LabelSettings" id="LabelSettings_lhcwp"]
 font = ExtResource("6_jigh1")
-font_size = 30
+font_size = 36
 
 [sub_resource type="LabelSettings" id="LabelSettings_imc2e"]
 font = ExtResource("6_jigh1")
-font_size = 30
+font_size = 36
 
 [sub_resource type="LabelSettings" id="LabelSettings_v5g2k"]
 font = ExtResource("6_jigh1")
@@ -70,7 +70,7 @@ theme_override_constants/margin_bottom = 5
 
 [node name="HBoxContainer" type="HBoxContainer" parent="ParentTexture/MarginContainer" unique_id=608103156]
 layout_mode = 2
-theme_override_constants/separation = 35
+theme_override_constants/separation = 25
 alignment = 1
 
 [node name="EquipmentIcon" type="TextureRect" parent="ParentTexture/MarginContainer/HBoxContainer" unique_id=2042064002]

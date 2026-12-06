@@ -5,3 +5,6 @@
 
 [node name="Enemy" unique_id=1910155187 instance=ExtResource("1_6woof")]
 stats = ExtResource("2_1tgh7")
+shield = 1.5
+sleep_probability = 0.15
+message = "She is not worth protecting android B-37"

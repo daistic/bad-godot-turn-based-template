@@ -11,6 +11,7 @@ extends Node2D
 @onready var shield_button: ActionButton = $CanvasLayer/BattleUI/ShieldButton
 @onready var emergency_shop_button: ShopButton = $CanvasLayer/BattleUI/EmergencyShopButton
 @onready var shop_menu: ShopMenu = $CanvasLayer/ShopUI/ShopMenu
+@onready var camera_2d: GameCamera = $Camera2D
 
 @onready var enemy_spawn_point: Node2D = $EnemySpawnPoint
 
@@ -46,6 +47,7 @@ func _enter_tree() -> void:
 	SignalHub.shield_bought.connect(_on_shield_bought)
 
 func _ready() -> void:
+	SoundManager.play_bgm("Battle")
 	_on_new_battle()
 
 func _on_new_battle() -> void:
@@ -93,6 +95,7 @@ func _on_player_move(
 		enemy_defence_modifier = current_enemy.shield
 		
 		current_enemy.play_block_animation()
+		SoundManager.play_sfx("Shield")
 	
 	if equipment != null:
 		if equipment is SwordStats:
@@ -107,7 +110,7 @@ func _on_player_move(
 			
 			current_enemy.play_slash_animation()
 			current_enemy.update_health_bar()
-			print(true_damage, " ", current_enemy.current_health)
+			SoundManager.play_sfx("Attack")
 		
 		if equipment is ShieldStats:
 			player_defence_modifier = equipment.defence
@@ -116,6 +119,7 @@ func _on_player_move(
 				player_defence_modifier *= equipment.strong_action_modifier
 			
 			current_player.play_block_animation()
+			SoundManager.play_sfx("Shield")
 	
 	
 	if current_enemy.next_move == Enemy.Moves.ATTACK:
@@ -130,11 +134,12 @@ func _on_player_move(
 		
 		current_player.play_slash_animation()
 		current_player.update_health_bar()
+		camera_2d.trigger_shake()
 		
 		GameManager.battle_points += floori(enemy_attack * 100)
 		update_battle_points_label(0)
 		
-		print(enemy_damage, " ", current_player.current_health)
+		SoundManager.play_sfx("Attack")
 	
 	check_battle_state()
 	generate_random_emergency()
@@ -144,10 +149,10 @@ func _on_player_move(
 func generate_random_emergency() -> void:
 	var rng = RandomNumberGenerator.new().randf_range(0.0, 1.0)
 	
-	if rng <= 0.333:
+	if rng <= 0.5:
 		emergency_equipment = GameManager.sword_list.pick_random()
 		is_emergency_repair_type = false
-	elif rng <= 0.666:
+	elif rng <= 0.9:
 		emergency_equipment = GameManager.shield_list.pick_random()
 		is_emergency_repair_type = false
 	else:
@@ -223,3 +228,8 @@ func _on_emergency_shop_button_pressed() -> void:
 			update_battle_points_label(emergency_equipment.bp_cost + emergency_equipment_cost_modifier)
 	
 	SignalHub.emit_player_move(false, null)
+	SoundManager.play_sfx("Purchase")
+
+func _on_reset_button_pressed() -> void:
+	SoundManager.play_sfx("Click")
+	SceneManager.go_to_main_menu_scene()

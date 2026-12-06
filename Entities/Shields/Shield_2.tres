@@ -5,8 +5,9 @@
 
 [resource]
 script = ExtResource("1_ec5y6")
-defence = 3.5
+defence = 2.5
 icon = ExtResource("1_0r01e")
-level = 3
+level = 2
 durability = 2
+bp_cost = 175
 metadata/_custom_type_script = "uid://diytcfruncxor"

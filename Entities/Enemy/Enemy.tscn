@@ -2,15 +2,41 @@
 
 [ext_resource type="Script" uid="uid://d1go6g1katb0e" path="res://Entities/Enemy/Enemy.gd" id="1_m2t2i"]
 [ext_resource type="Resource" uid="uid://baa36hd3fd7xl" path="res://Entities/Enemy/EnemyStats.tres" id="2_t7hpb"]
-[ext_resource type="Texture2D" uid="uid://cc1v1shunt0v7" path="res://Entities/Swords/W1.png" id="3_y11p7"]
+[ext_resource type="Texture2D" uid="uid://b1hcp1q06ljgu" path="res://Entities/Swords/Wnb1.png" id="3_oe1wn"]
 [ext_resource type="FontFile" uid="uid://bw1aosf3nkbme" path="res://Assets/Fonts/batmfa__.ttf" id="4_7s3rp"]
 [ext_resource type="Texture2D" uid="uid://o0vxpwdcfyel" path="res://Entities/Shields/S0.png" id="4_y11p7"]
 [ext_resource type="Texture2D" uid="uid://beja7y7h81nm" path="res://Entities/ShopMenu/Icons/Heal.png" id="5_bgbm4"]
 [ext_resource type="Texture2D" uid="uid://c0kng7ojau4hb" path="res://Entities/Enemy/ZZZ.png" id="5_y11p7"]
 [ext_resource type="Texture2D" uid="uid://c2xtkacseghkx" path="res://Entities/Enemy/Enemy (1).png" id="6_a077d"]
+[ext_resource type="Shader" uid="uid://vspwu7l8id74" path="res://Common/resources/color_shine.gdshader" id="7_0p0qh"]
+[ext_resource type="Texture2D" uid="uid://dj6p6ixuqgo8i" path="res://Assets/Butoon.png" id="9_0p0qh"]
 [ext_resource type="Texture2D" uid="uid://gv0h7cifwrmt" path="res://Assets/battle_animation/Block_Red_strip.png" id="9_a077d"]
 [ext_resource type="Texture2D" uid="uid://cbbr7xu3dq2j1" path="res://Assets/battle_animation/Slash_2_Blue_strip.png" id="10_u8o2d"]
 [ext_resource type="Texture2D" uid="uid://jo1cwf6kwrxa" path="res://Assets/white_texture.png" id="11_u8o2d"]
+[ext_resource type="Shader" uid="uid://gvnxujxxwdpu" path="res://Common/resources/retro_sun.gdshader" id="13_oe1wn"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_k11i2"]
+shader = ExtResource("7_0p0qh")
+shader_parameter/Angle_deg = 30.0
+shader_parameter/Brightness = 2.5
+shader_parameter/Shine_Color = Color(0.6945614, 0, 0.081564985, 1)
+shader_parameter/Band_Soft = 0.06
+shader_parameter/Stage_Count = 2
+shader_parameter/Stage1_Duration = 1.0
+shader_parameter/Stage2_Duration = 1.5
+shader_parameter/Stage3_Duration = 1.0
+shader_parameter/Stage1_Width = 0.12
+shader_parameter/Stage2_Width = 0.12
+shader_parameter/Stage3_Width = 0.12
+shader_parameter/Stage1_LeftToRight = true
+shader_parameter/Stage2_LeftToRight = false
+shader_parameter/Stage3_LeftToRight = true
+shader_parameter/One_Shot = false
+shader_parameter/OneShot_Delay = 0.0
+shader_parameter/Phase_Offset = 0.0
+shader_parameter/Wiggle_Angle = false
+shader_parameter/Wiggle_Amount_deg = 15.0
+shader_parameter/Shine_Pause = 0.4
 
 [sub_resource type="Gradient" id="Gradient_o005a"]
 offsets = PackedFloat32Array(0, 0.7540793, 1)
@@ -26,7 +52,7 @@ font_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_3l5gm"]
 font = ExtResource("4_7s3rp")
-font_size = 24
+font_size = 22
 font_color = Color(1, 0.8392157, 0, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cwjay"]
@@ -266,6 +292,20 @@ _data = {
 &"RESET": SubResource("Animation_u8o2d")
 }
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r7nea"]
+shader = ExtResource("13_oe1wn")
+shader_parameter/color_top = Color(0.94174314, 0.0006108033, 0.12789819, 1)
+shader_parameter/color_bottom = Color(1, 0.26204053, 0.30025145, 1)
+shader_parameter/position = 0.0
+shader_parameter/blend = 0.93600002071
+shader_parameter/angle = 108.6210051594975
+shader_parameter/line_height_min = 0.01
+shader_parameter/line_height_max = 0.04800000228
+shader_parameter/num_lines = 1
+shader_parameter/speed = 0.0930000044175
+shader_parameter/vertical_origin = 0.0
+shader_parameter/self_modulate_alpha = 1.0
+
 [sub_resource type="LabelSettings" id="LabelSettings_v5g2k"]
 font = ExtResource("4_7s3rp")
 font_size = 12
@@ -285,6 +325,18 @@ tracks/0/keys = {
 "update": 0,
 "values": [Color(1, 1, 1, 1)]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ShortMessage:material:shader_parameter/self_modulate_alpha")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
 
 [sub_resource type="Animation" id="Animation_k11i2"]
 resource_name = "show_message"
@@ -301,6 +353,18 @@ tracks/0/keys = {
 "update": 0,
 "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ShortMessage:material:shader_parameter/self_modulate_alpha")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 3.43),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_oe1wn"]
 _data = {
@@ -311,7 +375,7 @@ _data = {
 [node name="Enemy" type="Node2D" unique_id=1910155187]
 script = ExtResource("1_m2t2i")
 stats = ExtResource("2_t7hpb")
-attack_icon = ExtResource("3_y11p7")
+attack_icon = ExtResource("3_oe1wn")
 shield_icon = ExtResource("4_y11p7")
 sleep_icon = ExtResource("5_y11p7")
 
@@ -347,6 +411,7 @@ position = Vector2(20, 40)
 rest = Transform2D(1, 0, 0, 1, 20, 40)
 
 [node name="HealthBar" type="TextureProgressBar" parent="." unique_id=1799141284]
+material = SubResource("ShaderMaterial_k11i2")
 offset_left = -79.0
 offset_top = -185.0
 offset_right = 105.0
@@ -384,30 +449,35 @@ label_settings = SubResource("LabelSettings_3l5gm")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=979811745]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
+[node name="Label3" type="Label" parent="." unique_id=1512767258]
 offset_left = 116.0
-offset_top = -65.0
+offset_top = -94.0
 offset_right = 297.0
-offset_bottom = -25.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/separation = 25
-
-[node name="Label3" type="Label" parent="VBoxContainer" unique_id=1512767258]
-layout_mode = 2
+offset_bottom = -71.0
 text = "Next move:"
 label_settings = SubResource("LabelSettings_3l5gm")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="NextMoveIcon" type="TextureRect" parent="VBoxContainer" unique_id=743350696]
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=1053496411]
+offset_left = 165.99998
+offset_top = -61.999996
+offset_right = 393.0
+offset_bottom = 165.0
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("9_0p0qh")
+region_rect = Rect2(69, 69, 331, 331)
+patch_margin_left = 115
+patch_margin_top = 115
+patch_margin_right = 112
+patch_margin_bottom = 112
+
+[node name="NextMoveIcon" type="TextureRect" parent="." unique_id=743350696]
 custom_minimum_size = Vector2(50, 50)
-layout_mode = 2
+offset_left = 181.0
+offset_top = -47.0
+offset_right = 231.0
+offset_bottom = 3.0
 size_flags_horizontal = 4
 texture = ExtResource("5_bgbm4")
 expand_mode = 1
@@ -433,6 +503,7 @@ flip_h = true
 libraries/ = SubResource("AnimationLibrary_0p0qh")
 
 [node name="ShortMessage" type="TextureRect" parent="." unique_id=47638852]
+material = SubResource("ShaderMaterial_r7nea")
 offset_left = -288.0
 offset_top = -93.0
 offset_right = -90.0
@@ -447,8 +518,12 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
 
-[node name="Label" type="Label" parent="ShortMessage/MarginContainer" unique_id=947085555]
+[node name="MessageLabel" type="Label" parent="ShortMessage/MarginContainer" unique_id=947085555]
 custom_minimum_size = Vector2(180, 50)
 layout_mode = 2
 text = "we need her. to fix this..."

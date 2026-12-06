@@ -62,6 +62,7 @@ func _on_upgrade_button_pressed() -> void:
 	buying_player.update_health_bar()
 	
 	_update_bp_label(upgrade_cost)
+	SoundManager.play_sfx("Purchase")
 
 func _on_repair_button_pressed() -> void:
 	if (GameManager.battle_points - repair_cost) <= 0:
@@ -77,6 +78,7 @@ func _on_repair_button_pressed() -> void:
 	buying_player.update_health_bar()
 	
 	_update_bp_label(repair_cost)
+	SoundManager.play_sfx("Purchase")
 
 func _on_synthesize_sword_button_pressed() -> void:
 	if (GameManager.battle_points - sword_on_stock.bp_cost) <= 0:
@@ -85,6 +87,7 @@ func _on_synthesize_sword_button_pressed() -> void:
 	SignalHub.emit_sword_bought(sword_on_stock)
 	
 	_update_bp_label(sword_on_stock.bp_cost)
+	SoundManager.play_sfx("Purchase")
 
 func _on_synthesize_shield_button_pressed() -> void:
 	if (GameManager.battle_points - shield_on_stock.bp_cost) <= 0:
@@ -93,6 +96,8 @@ func _on_synthesize_shield_button_pressed() -> void:
 	SignalHub.emit_shield_bought(shield_on_stock)
 	
 	_update_bp_label(shield_on_stock.bp_cost)
+	SoundManager.play_sfx("Purchase")
 
 func _on_next_battle_pressed() -> void:
 	SignalHub.emit_new_battle()
+	SoundManager.play_sfx("Click")

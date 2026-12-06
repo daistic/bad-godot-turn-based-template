@@ -5,4 +5,5 @@
 
 [node name="Enemy1" unique_id=1910155187 instance=ExtResource("1_s23hk")]
 stats = ExtResource("2_x5r33")
-sleep_probability = 0.01
+sleep_probability = 0.15
+message = "We need her. to fix this mess..."

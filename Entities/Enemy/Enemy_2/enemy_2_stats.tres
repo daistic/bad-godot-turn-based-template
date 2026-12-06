@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_vo8ku")
-max_health = 2.0
-defence = 0.1
+max_health = 15.0
+attack = 5.0
+defence = 0.0
 metadata/_custom_type_script = "uid://bt2needc8fubx"

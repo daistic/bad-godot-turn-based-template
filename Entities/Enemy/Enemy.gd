@@ -4,11 +4,12 @@ extends Node2D
 
 @onready var health_bar: TextureProgressBar = $HealthBar
 @onready var number_label: Label = $HealthBar/NumberLabel
-@onready var next_move_icon: TextureRect = $VBoxContainer/NextMoveIcon
+@onready var next_move_icon: TextureRect = $NextMoveIcon
 @onready var slash_animation: AnimatedSprite2D = $SlashAnimation
 @onready var block_animation: AnimatedSprite2D = $BlockAnimation
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var message_animation: AnimationPlayer = $MessageAnimation
+@onready var message_label: Label = $ShortMessage/MarginContainer/MessageLabel
 
 @export var stats: CharacterStats
 @export var shield: float = 0.5
@@ -16,6 +17,7 @@ extends Node2D
 @export var attack_icon: CompressedTexture2D
 @export var shield_icon: CompressedTexture2D
 @export var sleep_icon: CompressedTexture2D
+@export var message: String
 
 enum Moves {ATTACK, DEFEND, SLEEP}
 
@@ -28,6 +30,7 @@ func _ready() -> void:
 	setup_health_bar()
 	animation_player.play("Idle")
 	message_animation.play("show_message")
+	message_label.text = message
 	
 	SignalHub.enemy_ready.emit(self)
 
@@ -35,7 +38,7 @@ func prepare_next_move():
 	if rng.randf() < sleep_probability:
 		next_move = Moves.SLEEP
 	else:
-		if rng.randf() <= 0.5:
+		if rng.randf() <= 0.65:
 			next_move = Moves.ATTACK
 		else:
 			next_move = Moves.DEFEND

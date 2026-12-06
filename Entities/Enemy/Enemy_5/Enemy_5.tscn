@@ -5,3 +5,9 @@
 
 [node name="Enemy" unique_id=1910155187 instance=ExtResource("1_yilpa")]
 stats = ExtResource("2_fp4ai")
+shield = 1.5
+sleep_probability = 0.05
+message = "Prepare to be purged B-37"
+
+[node name="Sprite2D2" parent="." index="0" unique_id=730908679]
+modulate = Color(0.9993579, 0.9999992, 0.8339877, 1)

@@ -4,9 +4,33 @@
 [ext_resource type="Resource" uid="uid://5wwhy5hp27sq" path="res://Entities/Player/PlayerStats.tres" id="2_ww0jn"]
 [ext_resource type="Texture2D" uid="uid://fgqq3lsybqfs" path="res://Entities/Player/Player.png" id="3_an6q6"]
 [ext_resource type="Texture2D" uid="uid://qiguw5vc067m" path="res://Entities/ActionButton/action_gradient_texture.tres" id="4_1des2"]
+[ext_resource type="Shader" uid="uid://vspwu7l8id74" path="res://Common/resources/color_shine.gdshader" id="4_x44r4"]
 [ext_resource type="FontFile" uid="uid://bw1aosf3nkbme" path="res://Assets/Fonts/batmfa__.ttf" id="5_an6q6"]
 [ext_resource type="Texture2D" uid="uid://bkmse3h3yg2el" path="res://Assets/battle_animation/Block_Blue_strip.png" id="6_hj1c0"]
 [ext_resource type="Texture2D" uid="uid://ddo4wvlnlebts" path="res://Assets/battle_animation/Slash_2_Red_strip.png" id="7_x44r4"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_x44r4"]
+shader = ExtResource("4_x44r4")
+shader_parameter/Angle_deg = 30.0
+shader_parameter/Brightness = 2.5
+shader_parameter/Shine_Color = Color(0.04443766, 0.1516765, 0.51661503, 1)
+shader_parameter/Band_Soft = 0.06
+shader_parameter/Stage_Count = 2
+shader_parameter/Stage1_Duration = 1.0
+shader_parameter/Stage2_Duration = 1.5
+shader_parameter/Stage3_Duration = 1.0
+shader_parameter/Stage1_Width = 0.12
+shader_parameter/Stage2_Width = 0.12
+shader_parameter/Stage3_Width = 0.12
+shader_parameter/Stage1_LeftToRight = true
+shader_parameter/Stage2_LeftToRight = false
+shader_parameter/Stage3_LeftToRight = true
+shader_parameter/One_Shot = false
+shader_parameter/OneShot_Delay = 0.0
+shader_parameter/Phase_Offset = 0.0
+shader_parameter/Wiggle_Angle = false
+shader_parameter/Wiggle_Amount_deg = 15.0
+shader_parameter/Shine_Pause = 0.4
 
 [sub_resource type="LabelSettings" id="LabelSettings_v5g2k"]
 font = ExtResource("5_an6q6")
@@ -212,6 +236,7 @@ position = Vector2(-1, -68)
 rest = Transform2D(1, 0, 0, 1, -1, -68)
 
 [node name="HealthBar" type="TextureProgressBar" parent="." unique_id=341764708]
+material = SubResource("ShaderMaterial_x44r4")
 offset_left = -85.0
 offset_top = -154.0
 offset_right = 99.0

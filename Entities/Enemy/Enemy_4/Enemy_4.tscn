@@ -4,4 +4,8 @@
 [ext_resource type="Resource" uid="uid://75qndlfeecsi" path="res://Entities/Enemy/Enemy_4/enemy_4_stats.tres" id="2_2vm7x"]
 
 [node name="Enemy" unique_id=1910155187 instance=ExtResource("1_15lmq")]
+position = Vector2(-3, -3)
 stats = ExtResource("2_2vm7x")
+shield = 1.5
+sleep_probability = 0.15
+message = "This is your final warning B-37"

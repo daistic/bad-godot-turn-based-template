@@ -3,12 +3,76 @@
 [ext_resource type="Script" uid="uid://dxc1puns2cbir" path="res://Stages/MainMenu/MainMenu.gd" id="1_ykd5b"]
 [ext_resource type="Script" uid="uid://cy6b3mextyjhp" path="res://Common/GameButton.gd" id="2_2his4"]
 [ext_resource type="Texture2D" uid="uid://ce4s1unt3x6l5" path="res://Assets/Transparent_texture.png" id="2_gltvg"]
+[ext_resource type="Script" uid="uid://dn2e0laqt7w7b" path="res://Common/Parralax.gd" id="2_ltlaj"]
 [ext_resource type="FontFile" uid="uid://bw1aosf3nkbme" path="res://Assets/Fonts/batmfa__.ttf" id="2_u6y8e"]
+
+[sub_resource type="Shader" id="Shader_ltlaj"]
+code = "shader_type canvas_item;
+
+uniform vec4 line_color : source_color = vec4(0.039,0.071,0.961,1.0);
+uniform vec2 vanishing_point = vec2(0.5,0.15); // Vanishing point can be outside the canvas UV if needed
+uniform float depth_gradient = 5.0;
+
+uniform float v_line_density = 50.0;
+uniform float v_line_sin_cutoff : hint_range(-1.0, 1.0, 0.01) = 0.9;
+
+uniform float h_line_density = 50.0;
+uniform float h_line_sin_cutoff : hint_range(-1.0, 1.0, 0.01) = 0.9;
+uniform float h_line_scroll_rate : hint_range(-0.2, 0.2, 0.0001) = -0.02;
+
+uniform float horizon_y_uv : hint_range(0.0, 1.0, 0.01) = 0.25;
+uniform float fade_horizon_y_uv : hint_range(0.0, 1.0, 0.01) = 0.75;
+
+void fragment() {
+	// Calculate basis change for UV coordinates to represent perpendicular and parallel distance towards 0.5 left of vanishing point
+	// If vanishing point always lies on line UV.x = 0.5 then the change of basis is unnecessary and can be removed
+	vec2 vanishing_y_direction = normalize(vanishing_point - vec2(0.5,0.0));
+	vec2 vanishing_x_direction = vec2(vanishing_y_direction.y, -vanishing_y_direction.x);
+	mat2 basis_change = mat2(vanishing_x_direction, vanishing_y_direction);
+	
+	// Calculate angle of coordinates from vanishing point and of y position according to the depth gradient
+	vec2 displacement = basis_change * (UV - vanishing_point);
+	float angle = atan(displacement.x / displacement.y);
+	float yangle = atan(depth_gradient * displacement.y);
+	yangle = mod((yangle + h_line_scroll_rate*TIME),PI) + PI * 0.5;
+	
+	// Use calculated angles to determine if there should be a vertical and/or horizontal line present at current UV 
+	float v_presence = step(v_line_sin_cutoff, sin(v_line_density * angle));
+	float h_presence = step(h_line_sin_cutoff, sin(2.0 * h_line_density * yangle));
+	
+	// Add a colour where there is a line present
+	COLOR = vec4(v_presence);
+	COLOR += vec4(h_presence);
+	COLOR = min(COLOR, vec4(1.0)); // Clamp the colour so that the parts where the lines cross don't appear brighter
+	
+	// Fade out the plane where it approaches the horizon (remove bellow line if you don't want this)
+	COLOR *= smoothstep(horizon_y_uv, fade_horizon_y_uv,UV.y);
+	
+	// Set plane to correct colour
+	COLOR *= line_color;
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hq85n"]
+shader = SubResource("Shader_ltlaj")
+shader_parameter/line_color = Color(0.7310427, 0.023802388, 0.9157866, 1)
+shader_parameter/vanishing_point = Vector2(0.125, 0.555)
+shader_parameter/depth_gradient = 5.0
+shader_parameter/v_line_density = 50.0
+shader_parameter/v_line_sin_cutoff = 0.7699999604369601
+shader_parameter/h_line_density = 50.0
+shader_parameter/h_line_sin_cutoff = 0.9
+shader_parameter/h_line_scroll_rate = -0.02
+shader_parameter/horizon_y_uv = 0.26999999396496
+shader_parameter/fade_horizon_y_uv = 0.68999998457712
 
 [sub_resource type="LabelSettings" id="LabelSettings_v5g2k"]
 font = ExtResource("2_u6y8e")
 font_size = 32
-font_color = Color(0.22745098, 0.6156863, 0.7490196, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ltlaj"]
+font = ExtResource("2_u6y8e")
+font_size = 32
+font_color = Color(1, 1, 0.6039216, 1)
 
 [node name="MainMenu" type="Control" unique_id=2050649030]
 layout_mode = 3
@@ -20,22 +84,57 @@ grow_vertical = 2
 mouse_filter = 1
 script = ExtResource("1_ykd5b")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=2046879608]
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1390115915]
 layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
+anchors_preset = 15
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -18.0
-offset_top = -56.0
-offset_right = 22.0
-offset_bottom = -16.0
 grow_horizontal = 2
-grow_vertical = 0
+grow_vertical = 2
+color = Color(0.15572557, 0.4897191, 0.58369, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=814812212]
+material = SubResource("ShaderMaterial_hq85n")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Control" type="Control" parent="." unique_id=1597223086]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_ltlaj")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control" unique_id=2046879608]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -398.0
+offset_top = 36.0
+offset_right = -134.0
+offset_bottom = 191.0
+grow_horizontal = 0
 theme_override_constants/separation = 15
 
-[node name="PlayButton" type="TextureButton" parent="VBoxContainer" unique_id=769250090]
+[node name="Label2" type="Label" parent="Control/VBoxContainer" unique_id=1607230097]
+layout_mode = 2
+text = "android b-37"
+label_settings = SubResource("LabelSettings_v5g2k")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Control" type="Control" parent="Control/VBoxContainer" unique_id=1265951181]
+custom_minimum_size = Vector2(0, 9.77)
+layout_mode = 2
+
+[node name="PlayButton" type="TextureButton" parent="Control/VBoxContainer" unique_id=769250090]
 custom_minimum_size = Vector2(100, 25)
 layout_mode = 2
 texture_normal = ExtResource("2_gltvg")
@@ -43,7 +142,7 @@ ignore_texture_size = true
 stretch_mode = 0
 script = ExtResource("2_2his4")
 
-[node name="Label" type="Label" parent="VBoxContainer/PlayButton" unique_id=1801987047]
+[node name="Label" type="Label" parent="Control/VBoxContainer/PlayButton" unique_id=1801987047]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -55,7 +154,11 @@ label_settings = SubResource("LabelSettings_v5g2k")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HintButton" type="TextureButton" parent="VBoxContainer" unique_id=1163135192]
+[node name="Control2" type="Control" parent="Control/VBoxContainer" unique_id=2124468458]
+custom_minimum_size = Vector2(0, 1.755)
+layout_mode = 2
+
+[node name="HintButton" type="TextureButton" parent="Control/VBoxContainer" unique_id=1163135192]
 custom_minimum_size = Vector2(100, 25)
 layout_mode = 2
 texture_normal = ExtResource("2_gltvg")
@@ -63,16 +166,16 @@ ignore_texture_size = true
 stretch_mode = 0
 script = ExtResource("2_2his4")
 
-[node name="Label" type="Label" parent="VBoxContainer/HintButton" unique_id=523320451]
+[node name="Label" type="Label" parent="Control/VBoxContainer/HintButton" unique_id=523320451]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "hint"
-label_settings = SubResource("LabelSettings_v5g2k")
+text = "hint: Losing hp helps"
+label_settings = SubResource("LabelSettings_ltlaj")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[connection signal="pressed" from="VBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="Control/VBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]

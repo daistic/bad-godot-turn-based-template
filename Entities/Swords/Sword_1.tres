@@ -5,5 +5,9 @@
 
 [resource]
 script = ExtResource("1_oikri")
+attack = 3.5
 icon = ExtResource("1_fs3vw")
+durability = 5
+strong_action_modifier = 1.4
+bp_cost = 200
 metadata/_custom_type_script = "uid://dm3dqbmwo7dxw"
