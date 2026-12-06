@@ -2,12 +2,12 @@
 
 [ext_resource type="Script" uid="uid://d1go6g1katb0e" path="res://Entities/Enemy/Enemy.gd" id="1_m2t2i"]
 [ext_resource type="Resource" uid="uid://baa36hd3fd7xl" path="res://Entities/Enemy/EnemyStats.tres" id="2_t7hpb"]
-[ext_resource type="Texture2D" uid="uid://b050wmihvv1q0" path="res://Assets/Temp.png" id="3_salu8"]
 [ext_resource type="Texture2D" uid="uid://cc1v1shunt0v7" path="res://Entities/Swords/W1.png" id="3_y11p7"]
 [ext_resource type="FontFile" uid="uid://bw1aosf3nkbme" path="res://Assets/Fonts/batmfa__.ttf" id="4_7s3rp"]
 [ext_resource type="Texture2D" uid="uid://o0vxpwdcfyel" path="res://Entities/Shields/S0.png" id="4_y11p7"]
 [ext_resource type="Texture2D" uid="uid://beja7y7h81nm" path="res://Entities/ShopMenu/Icons/Heal.png" id="5_bgbm4"]
 [ext_resource type="Texture2D" uid="uid://c0kng7ojau4hb" path="res://Entities/Enemy/ZZZ.png" id="5_y11p7"]
+[ext_resource type="Texture2D" uid="uid://c2xtkacseghkx" path="res://Entities/Enemy/Enemy (1).png" id="6_a077d"]
 [ext_resource type="Texture2D" uid="uid://gv0h7cifwrmt" path="res://Assets/battle_animation/Block_Red_strip.png" id="9_a077d"]
 [ext_resource type="Texture2D" uid="uid://cbbr7xu3dq2j1" path="res://Assets/battle_animation/Slash_2_Blue_strip.png" id="10_u8o2d"]
 
@@ -156,6 +156,115 @@ animations = [{
 "speed": 12.0
 }]
 
+[sub_resource type="Animation" id="Animation_a077d"]
+resource_name = "Idle"
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D2/Skeleton2D/Body/Neck2/Head:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.8, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-6, -31), Vector2(1.000001, -31), Vector2(-1.0000002, -31)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D2/Skeleton2D/Body/Neck2/RArm:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.8, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(20, 40), Vector2(34, 33), Vector2(32, 36)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D2/Skeleton2D/Body/Neck2/Head:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.8, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.31310856, 0.12877153]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D2/Skeleton2D/Body/Neck2/RArm:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.8, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, -0.57279426, -0.36411977]
+}
+
+[sub_resource type="Animation" id="Animation_u8o2d"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D2/Skeleton2D/Body/Neck2/Head:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-6, -31)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D2/Skeleton2D/Body/Neck2/RArm:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(20, 40)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D2/Skeleton2D/Body/Neck2/Head:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D2/Skeleton2D/Body/Neck2/RArm:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0p0qh"]
+_data = {
+&"Idle": SubResource("Animation_a077d"),
+&"RESET": SubResource("Animation_u8o2d")
+}
+
 [node name="Enemy" type="Node2D" unique_id=1910155187]
 script = ExtResource("1_m2t2i")
 stats = ExtResource("2_t7hpb")
@@ -163,14 +272,46 @@ attack_icon = ExtResource("3_y11p7")
 shield_icon = ExtResource("4_y11p7")
 sleep_icon = ExtResource("5_y11p7")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1078827079]
-scale = Vector2(0.415, 0.415)
-texture = ExtResource("3_salu8")
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1609196223]
+visible = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("6_a077d")
+
+[node name="Sprite2D2" type="Polygon2D" parent="." unique_id=730908679]
+position = Vector2(-42, -127)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("6_a077d")
+skeleton = NodePath("Skeleton2D")
+polygon = PackedVector2Array(240.1, 0, 152.2, 0, 124.9, 53, 118.7, 53, 124, 96, 124, 102.7, 156.3, 140, 154.8, 144.1, 111.1, 134, 103.4, 134, 0, 218.9, 0, 267.6, 29, 370.2, 57.867783, 427.40775, 85.73918, 447.80145, 76.552124, 498.75653, 88.88252, 564.05426, 94.3, 700.5, 86, 754.2, 99.58302, 863.2246, 125, 1018.8, 125, 1023, 187.2, 1023, 192.97339, 1017.9133, 183.17213, 986.276, 168.2, 844.2, 176, 691.3, 176, 554.3, 259.9, 848.6, 259, 988, 259, 1000.9, 287.2, 1023, 313.8, 1023, 326, 1010.2, 326, 849.3, 321, 756.5, 297.10825, 688.59863, 279.80783, 589.59644, 212.24007, 681.26294, 274.31055, 582.275, 276.1, 495.6, 295.6, 538, 312.6, 538, 326, 522.2, 326, 386.5, 302.7, 329.5, 279, 205.1, 279, 197.3, 222, 163.1, 225, 141.7, 225, 140.4, 255.8, 102, 262.2, 102, 261, 27.8, 261, 20.9, 161.20035, 138.28984, 176.76842, 140.88452, 192.62479, 142.0377, 211.3641, 143.76749, 218.28326, 142.6143, 215.97687, 155.2994, 209.05774, 153.56961, 193.48967, 151.26323, 175.03864, 148.66855, 160.33545, 146.36217, 230.91495, 242.008, 230.91495, 263.3661, 233.70078, 286.5814, 241.594, 325.5831, 249.02289, 372.01373, 254.59406, 388.26495, 267.59464, 445.8389, 272.702, 481.12616, 263.41586, 499.69843, 261.55865, 479.73325, 259.23712, 446.30322, 237.41472, 390.12216, 227.19998, 375.72867, 213.7351, 326.0479, 214.19942, 291.68927, 227.37833, 265.68726, 228.46133, 241.6444)
+uv = PackedVector2Array(240.1, 0, 152.2, 0, 124.9, 53, 118.7, 53, 124, 96, 124, 102.7, 156.3, 140, 154.8, 144.1, 111.1, 134, 103.4, 134, 0, 218.9, 0, 267.6, 29, 370.2, 57.867783, 427.40775, 85.73918, 447.80145, 76.552124, 498.75653, 88.88252, 564.05426, 94.3, 700.5, 86, 754.2, 99.58302, 863.2246, 125, 1018.8, 125, 1023, 187.2, 1023, 192.97339, 1017.9133, 183.17213, 986.276, 168.2, 844.2, 176, 691.3, 176, 554.3, 259.9, 848.6, 259, 988, 259, 1000.9, 287.2, 1023, 313.8, 1023, 326, 1010.2, 326, 849.3, 321, 756.5, 297.10825, 688.59863, 279.80783, 589.59644, 212.24007, 681.26294, 274.31055, 582.275, 276.1, 495.6, 295.6, 538, 312.6, 538, 326, 522.2, 326, 386.5, 302.7, 329.5, 279, 205.1, 279, 197.3, 222, 163.1, 225, 141.7, 225, 140.4, 255.8, 102, 262.2, 102, 261, 27.8, 261, 20.9, 161.20035, 138.28984, 176.76842, 140.88452, 192.62479, 142.0377, 211.3641, 143.76749, 218.28326, 142.6143, 215.97687, 155.2994, 209.05774, 153.56961, 193.48967, 151.26323, 175.03864, 148.66855, 160.33545, 146.36217, 230.91495, 242.008, 230.91495, 263.3661, 233.70078, 286.5814, 241.594, 325.5831, 249.02289, 372.01373, 254.59406, 388.26495, 267.59464, 445.8389, 272.702, 481.12616, 263.41586, 499.69843, 261.55865, 479.73325, 259.23712, 446.30322, 237.41472, 390.12216, 227.19998, 375.72867, 213.7351, 326.0479, 214.19942, 291.68927, 227.37833, 265.68726, 228.46133, 241.6444)
+polygons = [[2, 3, 4], [8, 9, 11], [9, 10, 11], [7, 8, 11], [20, 21, 22], [20, 22, 24], [22, 23, 24], [19, 20, 24], [18, 19, 25], [19, 24, 25], [16, 17, 26], [17, 18, 26], [18, 25, 26], [16, 26, 27], [14, 15, 27], [15, 16, 27], [29, 30, 31], [29, 31, 33], [31, 32, 33], [28, 29, 34], [29, 33, 34], [28, 34, 35], [36, 37, 38], [35, 36, 38], [28, 35, 38], [37, 38, 39], [27, 38, 39], [40, 41, 43], [41, 42, 43], [46, 47, 48], [51, 52, 53], [2, 51, 53], [0, 1, 53], [1, 2, 53], [0, 53, 54], [4, 5, 55], [5, 6, 55], [2, 4, 56], [4, 55, 56], [50, 51, 57], [2, 51, 57], [2, 56, 57], [50, 57, 58], [49, 50, 59], [50, 58, 59], [58, 59, 60], [48, 49, 60], [49, 59, 60], [58, 60, 61], [48, 60, 61], [48, 61, 62], [57, 58, 62], [58, 61, 62], [56, 57, 63], [57, 62, 63], [55, 56, 63], [55, 63, 64], [6, 7, 64], [6, 55, 64], [46, 48, 65], [45, 46, 66], [46, 65, 66], [45, 66, 67], [45, 67, 68], [45, 68, 69], [44, 45, 70], [45, 69, 70], [44, 70, 71], [43, 44, 72], [44, 71, 72], [40, 43, 72], [40, 72, 73], [27, 39, 73], [71, 72, 74], [72, 73, 74], [27, 73, 74], [71, 74, 75], [14, 27, 75], [27, 74, 75], [70, 71, 75], [70, 75, 76], [14, 75, 76], [69, 70, 76], [14, 76, 77], [68, 69, 77], [69, 76, 77], [13, 14, 78], [14, 77, 78], [12, 13, 78], [68, 77, 78], [11, 12, 79], [12, 78, 79], [67, 68, 79], [68, 78, 79], [7, 11, 79], [7, 64, 79], [66, 67, 80], [67, 79, 80], [79, 80, 81], [65, 66, 81], [66, 80, 81], [64, 79, 81], [62, 63, 81], [48, 62, 81], [48, 65, 81], [63, 64, 81]]
+bones = ["Body", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1), "Body/Neck2", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Body/Neck2/Head", PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Body/Neck2/RArm", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0)]
+internal_vertex_count = 27
+
+[node name="Skeleton2D" type="Skeleton2D" parent="Sprite2D2" unique_id=1307006782]
+position = Vector2(164, 408)
+scale = Vector2(4, 4)
+
+[node name="Body" type="Bone2D" parent="Sprite2D2/Skeleton2D" unique_id=1143139105]
+rest = Transform2D(1, 0, 0, 1, 0, 0)
+
+[node name="Neck2" type="Bone2D" parent="Sprite2D2/Skeleton2D/Body" unique_id=31995884]
+position = Vector2(8, -58)
+rest = Transform2D(1, 0, 0, 1, 8, -58)
+
+[node name="Head" type="Bone2D" parent="Sprite2D2/Skeleton2D/Body/Neck2" unique_id=1544740636]
+position = Vector2(-6, -31)
+scale = Vector2(0.99999994, 0.99999994)
+rest = Transform2D(1, 0, 0, 1, -6, -31)
+
+[node name="RArm" type="Bone2D" parent="Sprite2D2/Skeleton2D/Body/Neck2" unique_id=1385789279]
+position = Vector2(20, 40)
+rest = Transform2D(1, 0, 0, 1, 20, 40)
 
 [node name="HealthBar" type="TextureProgressBar" parent="." unique_id=1799141284]
-offset_left = -66.0
-offset_top = -196.0
-offset_right = 71.0
+offset_left = -79.0
+offset_top = -185.0
+offset_right = 105.0
 offset_bottom = -156.0
 max_value = 10.0
 step = 0.01
@@ -249,6 +390,9 @@ scale = Vector2(2.84375, 3.3281248)
 sprite_frames = SubResource("SpriteFrames_a077d")
 animation = &"block"
 flip_h = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1817795999]
+libraries/ = SubResource("AnimationLibrary_0p0qh")
 
 [connection signal="animation_finished" from="SlashAnimation" to="." method="_on_slash_animation_animation_finished"]
 [connection signal="animation_finished" from="BlockAnimation" to="." method="_on_block_animation_animation_finished"]
