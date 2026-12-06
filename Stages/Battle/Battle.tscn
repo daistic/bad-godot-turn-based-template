@@ -20,6 +20,10 @@ font = ExtResource("4_bimg8")
 font_size = 32
 font_color = Color(0.22745098, 0.6156863, 0.7490196, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_v3g6k"]
+font = ExtResource("4_bimg8")
+font_size = 30
+
 [sub_resource type="LabelSettings" id="LabelSettings_o5s6t"]
 font = ExtResource("4_bimg8")
 font_size = 22
@@ -94,6 +98,9 @@ offset_right = 461.0
 offset_bottom = -61.0
 grow_horizontal = 1
 grow_vertical = 0
+
+[node name="DurabilityLabel" parent="CanvasLayer/BattleUI/SwordButton/ParentTexture/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(363028962, 608103156) index="2" unique_id=487043681]
+label_settings = SubResource("LabelSettings_v3g6k")
 
 [node name="ShieldButton" parent="CanvasLayer/BattleUI" unique_id=628201200 instance=ExtResource("8_0jash")]
 layout_mode = 1
@@ -196,3 +203,5 @@ offset_left = -273.0
 offset_right = 553.0
 
 [connection signal="pressed" from="CanvasLayer/BattleUI/EmergencyShopButton" to="." method="_on_emergency_shop_button_pressed"]
+
+[editable path="CanvasLayer/BattleUI/SwordButton"]

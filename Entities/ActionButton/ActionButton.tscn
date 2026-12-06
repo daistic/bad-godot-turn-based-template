@@ -12,6 +12,10 @@
 font = ExtResource("6_jigh1")
 font_size = 30
 
+[sub_resource type="LabelSettings" id="LabelSettings_imc2e"]
+font = ExtResource("6_jigh1")
+font_size = 30
+
 [sub_resource type="LabelSettings" id="LabelSettings_v5g2k"]
 font = ExtResource("6_jigh1")
 font_size = 30
@@ -19,6 +23,7 @@ font_color = Color(0, 0, 0, 1)
 
 [node name="EquipmentButton" type="TextureButton" unique_id=628201200]
 custom_minimum_size = Vector2(600, 0)
+anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
@@ -33,6 +38,7 @@ texture_normal = ExtResource("1_s5a61")
 ignore_texture_size = true
 stretch_mode = 0
 script = ExtResource("2_imc2e")
+usage_preview_color = Color(0.874663, 0, 0.22230634, 1)
 
 [node name="ParentTexture" type="NinePatchRect" parent="." unique_id=255621423]
 layout_mode = 1
@@ -86,7 +92,7 @@ vertical_alignment = 1
 layout_mode = 2
 text = "usage:
 x 3"
-label_settings = SubResource("LabelSettings_lhcwp")
+label_settings = SubResource("LabelSettings_imc2e")
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -168,5 +174,9 @@ vertical_alignment = 1
 
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="ParentTexture/SmallActionButton" to="." method="_on_small_action_button_mouse_entered"]
+[connection signal="mouse_exited" from="ParentTexture/SmallActionButton" to="." method="_on_small_action_button_mouse_exited"]
 [connection signal="pressed" from="ParentTexture/SmallActionButton" to="." method="_on_small_action_button_pressed"]
+[connection signal="mouse_entered" from="ParentTexture/StrongActionButton" to="." method="_on_strong_action_button_mouse_entered"]
+[connection signal="mouse_exited" from="ParentTexture/StrongActionButton" to="." method="_on_strong_action_button_mouse_exited"]
 [connection signal="pressed" from="ParentTexture/StrongActionButton" to="." method="_on_strong_action_button_pressed"]
